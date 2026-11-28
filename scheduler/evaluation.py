@@ -271,8 +271,11 @@ def evaluate_cost (sched_solution: SchedulingSolution, billing_period_sec=0):
             continue
         start_time = min([e.est for e in sched_solution.vm_schedule[vm]])
         end_time = max([e.eft for e in sched_solution.vm_schedule[vm]])
+        lease_time = end_time - start_time
         if billing_period_sec > 0:
-            end_time = start_time + math.ceil(end_time/billing_period_sec)*billing_period_sec
-        cost += vm[0].cost * (end_time - start_time)
+            # Round the lease duration (not the absolute end time) up to a
+            # whole number of billing periods.
+            lease_time = math.ceil(lease_time/billing_period_sec)*billing_period_sec
+        cost += vm[0].cost * lease_time
 
     return cost

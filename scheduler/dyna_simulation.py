@@ -136,13 +136,13 @@ def simulate_dyna (job, predictor, sol, task_durations, task_writing_times, task
             idle_instances[vm[0]].add(vm)
             vm_last_completion_time[vm] = t
 
-            # schedule VM shut down at the end of the billing period
-            shutdown_time = vm_boot_time[vm] + math.ceil(t/billing_period_sec)*billing_period_sec
+            # End of the billing period in progress (periods start at boot).
+            shutdown_time = vm_boot_time[vm] + math.ceil((t - vm_boot_time[vm])/billing_period_sec)*billing_period_sec
             heapq.heappush(events, (shutdown_time, VMScheduledShutdown(vm)))
         elif isinstance(e, VMScheduledShutdown):
             # power off VM?
             vm = e.vm
-            shutdown_time = vm_boot_time[vm] + math.ceil(vm_last_completion_time[vm]/billing_period_sec)*billing_period_sec
+            shutdown_time = vm_boot_time[vm] + math.ceil((vm_last_completion_time[vm] - vm_boot_time[vm])/billing_period_sec)*billing_period_sec
             if shutdown_time <= t and vm in idle_instances[vm[0]]:
                 allocated_vcpus[provider] -= vm[0].core_count
                 idle_instances[vm[0]].remove(vm)
