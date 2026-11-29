@@ -69,7 +69,7 @@ def __evaluate (job, predictor, sol, task_durations, task_writing_times, task_re
 
 
 def evaluate_batch (n, job, predictor, sched_solution, rng=None,
-                    accurate_simulation=True, billing_period_sec=0):
+                    accurate_simulation=True, billing_period_sec=0, min_billed_sec=0):
     makespans = np.zeros(n)
     costs = np.zeros(n)
     completed = np.zeros(n, dtype=int).astype(bool)
@@ -99,7 +99,7 @@ def evaluate_batch (n, job, predictor, sched_solution, rng=None,
         else:
             completed[i] = True
             makespans[i] = makespan
-            costs[i] = evaluate_cost(sol, billing_period_sec)
+            costs[i] = evaluate_cost(sol, billing_period_sec, min_billed_sec)
 
     makespans = makespans[completed]
     costs = costs[completed]
@@ -179,7 +179,7 @@ class MonteCarloEvaluator:
     def __init__ (self, job, predictor, deadline, deadline_percentile,
                   max_evaluations=-1, change_seed=True,
                   max_relative_error=0.02, verbose=True, batch_size=100, accurate_simulation=True,
-                  billing_period=0):
+                  billing_period=0, min_billed_sec=0):
         self.job = job
         self.predictor = predictor
         self.deadline = deadline
@@ -191,6 +191,7 @@ class MonteCarloEvaluator:
         self.batch_size = batch_size
         self.accurate_simulation = accurate_simulation
         self.billing_period = billing_period
+        self.min_billed_sec = min_billed_sec
 
     def run (self, sol, initial_seed=123, detailed_results=False):
         if sol is None:
@@ -217,7 +218,7 @@ class MonteCarloEvaluator:
                 seed = initial_seed+i
                 eval_rng = rnd.default_rng(seed=seed)
 
-            _makespans, _costs, _completed = evaluate_batch(self.batch_size, self.job, self.predictor, sol, rng=eval_rng, accurate_simulation=self.accurate_simulation, billing_period_sec=self.billing_period)
+            _makespans, _costs, _completed = evaluate_batch(self.batch_size, self.job, self.predictor, sol, rng=eval_rng, accurate_simulation=self.accurate_simulation, billing_period_sec=self.billing_period, min_billed_sec=self.min_billed_sec)
 
             completed_count += _completed
             if makespans is None:
@@ -264,7 +265,11 @@ class MonteCarloEvaluator:
             results = MonteCarloResults(i, makespans, costs, completed_count, self.deadline)
             return results
 
-def evaluate_cost (sched_solution: SchedulingSolution, billing_period_sec=0):
+def evaluate_cost (sched_solution: SchedulingSolution, billing_period_sec=0, min_billed_sec=0):
+    """Cost of the VM leases (first task start to last task end).
+
+    billing_period_sec > 0 rounds each lease up to whole periods;
+    min_billed_sec is a minimum charge per lease (60 s on EC2)."""
     cost = 0.0
     for vm in sched_solution.vm_schedule:
         if len(sched_solution.vm_schedule[vm])==0:
@@ -276,6 +281,7 @@ def evaluate_cost (sched_solution: SchedulingSolution, billing_period_sec=0):
             # Round the lease duration (not the absolute end time) up to a
             # whole number of billing periods.
             lease_time = math.ceil(lease_time/billing_period_sec)*billing_period_sec
+        lease_time = max(lease_time, min_billed_sec)
         cost += vm[0].cost * lease_time
 
     return cost

@@ -49,10 +49,15 @@ def get_vm_ready_task (job, sol, completed, running, vm):
 
     # find first non completed task on VM
     for entry in sched:
-        if not entry.task in completed and not entry.task in running:
+        if not entry.task in completed:
             next_task = entry.task
             break
     if next_task is None:
+        return None
+    # One task at a time per VM: if the VM's next task is already running,
+    # the VM is busy. (Skipping it used to start the following task
+    # concurrently on the same VM.)
+    if next_task in running:
         return None
 
     can_execute = True

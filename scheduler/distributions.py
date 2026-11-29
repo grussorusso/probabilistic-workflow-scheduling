@@ -114,6 +114,42 @@ class HalfNormal(Distribution):
     def __repr__ (self):
         return "HalfNormal"
 
+class EmpiricalDistribution(Distribution):
+    """Distribution given by a sample (e.g., profiled or Monte Carlo times).
+
+    sample() bootstraps (draws with replacement); percentiles are the
+    sample quantiles (np.quantile, linear interpolation).
+    """
+
+    def __init__ (self, samples):
+        s = np.sort(np.asarray(samples, dtype=float).ravel())
+        assert(len(s) > 0)
+        assert(s[0] >= 0.0)
+        super().__init__(float(s.mean()))
+        self.samples = s
+        self._percentiles = {}
+
+    def _sample (self, rng: np.random.Generator, samples: int):
+        return self.samples[rng.integers(0, len(self.samples), size=samples)]
+
+    def get_percentile (self, percentile):
+        q = self._percentiles.get(percentile)
+        if q is None:
+            q = float(np.quantile(self.samples, percentile))
+            self._percentiles[percentile] = q
+        return q
+
+    def rescaled (self, new_mean) -> Distribution:
+        if self.mean <= 0.0:
+            return Deterministic(new_mean)
+        return EmpiricalDistribution(self.samples * (new_mean/self.mean))
+
+    def shifted (self, delta) -> Distribution:
+        return EmpiricalDistribution(self.samples + delta)
+
+    def __repr__ (self):
+        return f"Empirical(n={len(self.samples)}, mean={self.mean:.3f})"
+
 if __name__ == "__main__":
     g = Gamma(5.0, 2.0)
     print(g.get_mean())

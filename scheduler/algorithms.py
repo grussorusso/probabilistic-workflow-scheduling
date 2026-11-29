@@ -52,7 +52,9 @@ class Scheduler:
                                      percentile_stopping_threshold=other_opts.percentile_epsilon,
                                      conservative_hit_ratio_margin=other_opts.percentile_margin,
                                      return_frontier=other_opts.prob_return_frontier,
-                                         mc_stopping_rel_error = other_opts.mc_stopping_rel_error)
+                                         mc_stopping_rel_error = other_opts.mc_stopping_rel_error,
+                                     billing_period_sec=getattr(other_opts, "eposs_billing_period_sec", 0),
+                                     min_billed_sec=getattr(other_opts, "eposs_min_billed_sec", 0))
             sol = ph.schedule(job, deadline)
         elif algorithm == SCHED_ParallelProbMOHEFT:
             ph = ParallelProbMOHEFT(self.infrastructure, predictor, K=other_opts.moheft_k,

@@ -21,8 +21,11 @@ class ProbabilisticMOHEFT ():
                   mc_stopping_rel_error=0.1,
                   conservative_hit_ratio_margin=0.0,
                   accurate_monte_carlo=False,
-                  percentile_stopping_threshold=0.02):
+                  percentile_stopping_threshold=0.02,
+                  billing_period_sec=0, min_billed_sec=0):
         self.base_predictor = pred
+        self.billing_period_sec = billing_period_sec
+        self.min_billed_sec = min_billed_sec
         assert(required_percentile >= 0.0)
         assert(required_percentile <= 1.0)
         self.required_percentile = required_percentile
@@ -49,7 +52,9 @@ class ProbabilisticMOHEFT ():
                                  max_relative_error=self.mc_stopping_rel_error,
                                  change_seed=False,
                                  accurate_simulation=self.accurate_monte_carlo,
-                                 verbose=False, batch_size=100)
+                                 verbose=False, batch_size=100,
+                                 billing_period=self.billing_period_sec,
+                                 min_billed_sec=self.min_billed_sec)
 
         while p1-p0 > self.percentile_stopping_threshold:
             p = p0 + (p1 - p0)/2
