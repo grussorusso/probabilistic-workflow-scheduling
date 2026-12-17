@@ -4,7 +4,7 @@ This repository contains code and data used for the experiments presented
 in the following manuscript:
 
 	G. Russo Russo, R. Marotta, F. Cordari, F. Quaglia, V. Cardellini,
-	P. Di Sanzo, "Efficient Probabilistic Workflow Scheduling for IaaS Clouds", 2023 (under review)
+	P. Di Sanzo, "Efficient Probabilistic Workflow Scheduling for IaaS Clouds", 2026 (under review)
 
 It holds the implementation of EPOSS and of the baseline algorithms, their
 simulation-based evaluation and, in `ec2/`, the validation of EPOSS on
