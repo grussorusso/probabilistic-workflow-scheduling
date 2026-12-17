@@ -1,0 +1,103 @@
+{
+  "format": "eposs-campaign/1",
+  "name": "extend",
+  "description": "Five more seeds per algorithm and workflow (run i uses seed 10000+i, 30000+i; i = 25..29), with the same plans, bringing every algorithm to 30 runs per workflow. Decided before the runs; all results are reported.",
+  "plans": {
+    "trackA-EPOSS": "plans/A-EPOSS-d660.json",
+    "trackA-MOHEFT": "plans/A-MOHEFT-d660.json",
+    "trackA-HEFT": "plans/A-HEFT-d660.json",
+    "trackA-ICPCP": "plans/A-ICPCP-d660.json",
+    "cybershake-EPOSS": "plans/CS-EPOSS-d360.json",
+    "cybershake-MOHEFT": "plans/CS-MOHEFT-d360.json",
+    "cybershake-HEFT": "plans/CS-HEFT-d360.json",
+    "cybershake-ICPCP": "plans/CS-ICPCP-d360.json"
+  },
+  "run_options": {
+    "timeout": 1800,
+    "agent_timeout": 300,
+    "prepare_timeout": 900
+  },
+  "max_consecutive_failures": 3,
+  "blocks": [
+    {
+      "plan": "trackA-EPOSS",
+      "seeds": [
+        10025,
+        10026,
+        10027,
+        10028,
+        10029
+      ]
+    },
+    {
+      "plan": "trackA-MOHEFT",
+      "seeds": [
+        10025,
+        10026,
+        10027,
+        10028,
+        10029
+      ]
+    },
+    {
+      "plan": "trackA-HEFT",
+      "seeds": [
+        10025,
+        10026,
+        10027,
+        10028,
+        10029
+      ]
+    },
+    {
+      "plan": "trackA-ICPCP",
+      "seeds": [
+        10025,
+        10026,
+        10027,
+        10028,
+        10029
+      ]
+    },
+    {
+      "plan": "cybershake-EPOSS",
+      "seeds": [
+        30025,
+        30026,
+        30027,
+        30028,
+        30029
+      ]
+    },
+    {
+      "plan": "cybershake-MOHEFT",
+      "seeds": [
+        30025,
+        30026,
+        30027,
+        30028,
+        30029
+      ]
+    },
+    {
+      "plan": "cybershake-HEFT",
+      "seeds": [
+        30025,
+        30026,
+        30027,
+        30028,
+        30029
+      ]
+    },
+    {
+      "plan": "cybershake-ICPCP",
+      "seeds": [
+        30025,
+        30026,
+        30027,
+        30028,
+        30029
+      ]
+    }
+  ]
+}

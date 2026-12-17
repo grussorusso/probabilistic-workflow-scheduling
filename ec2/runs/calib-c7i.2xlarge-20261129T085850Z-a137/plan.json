@@ -1,0 +1,480 @@
+{
+  "format": "eposs-plan/1",
+  "name": "calib-c7i.2xlarge",
+  "meta": {
+    "kind": "calibration",
+    "track": "A",
+    "vm_type": "c7i.2xlarge",
+    "design": {
+      "reps": 3,
+      "levels": [
+        5,
+        15,
+        40
+      ],
+      "outputs": [
+        0,
+        50,
+        200
+      ],
+      "sizes": [
+        1,
+        10,
+        50,
+        250
+      ],
+      "transfer_reps": 2,
+      "seed": 1
+    }
+  },
+  "vm_types": {
+    "c7i.2xlarge": {
+      "price_per_hour": 0.407,
+      "vcpus": 8
+    }
+  },
+  "defaults": {
+    "image": "synthtask",
+    "timeout_s": 900
+  },
+  "tasks": {
+    "c-s1-w5-o50-r1": {
+      "deps": [],
+      "args": [
+        "--work",
+        "5",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "50"
+      ]
+    },
+    "c-s0-w15-o0-r2": {
+      "deps": [],
+      "args": [
+        "--work",
+        "15",
+        "--serial-fraction",
+        "0",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "c-s1-w40-o0-r1": {
+      "deps": [],
+      "args": [
+        "--work",
+        "40",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "c-s1-w40-o50-r2": {
+      "deps": [],
+      "args": [
+        "--work",
+        "40",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "50"
+      ]
+    },
+    "c-s1-w5-o0-r0": {
+      "deps": [],
+      "args": [
+        "--work",
+        "5",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "c-s0-w5-o0-r0": {
+      "deps": [],
+      "args": [
+        "--work",
+        "5",
+        "--serial-fraction",
+        "0",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "c-s1-w40-o200-r0": {
+      "deps": [],
+      "args": [
+        "--work",
+        "40",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "200"
+      ]
+    },
+    "c-s1-w15-o0-r2": {
+      "deps": [],
+      "args": [
+        "--work",
+        "15",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "c-s0-w15-o50-r0": {
+      "deps": [],
+      "args": [
+        "--work",
+        "15",
+        "--serial-fraction",
+        "0",
+        "--output-mb",
+        "50"
+      ]
+    },
+    "c-s0-w40-o200-r0": {
+      "deps": [],
+      "args": [
+        "--work",
+        "40",
+        "--serial-fraction",
+        "0",
+        "--output-mb",
+        "200"
+      ]
+    },
+    "c-s1-w5-o200-r2": {
+      "deps": [],
+      "args": [
+        "--work",
+        "5",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "200"
+      ]
+    },
+    "c-s1-w15-o200-r1": {
+      "deps": [],
+      "args": [
+        "--work",
+        "15",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "200"
+      ]
+    },
+    "c-s1-w15-o50-r0": {
+      "deps": [],
+      "args": [
+        "--work",
+        "15",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "50"
+      ]
+    },
+    "c-s0-w40-o0-r1": {
+      "deps": [],
+      "args": [
+        "--work",
+        "40",
+        "--serial-fraction",
+        "0",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "c-s0-w5-o50-r1": {
+      "deps": [],
+      "args": [
+        "--work",
+        "5",
+        "--serial-fraction",
+        "0",
+        "--output-mb",
+        "50"
+      ]
+    },
+    "c-s0-w40-o50-r2": {
+      "deps": [],
+      "args": [
+        "--work",
+        "40",
+        "--serial-fraction",
+        "0",
+        "--output-mb",
+        "50"
+      ]
+    },
+    "c-s0-w5-o200-r2": {
+      "deps": [],
+      "args": [
+        "--work",
+        "5",
+        "--serial-fraction",
+        "0",
+        "--output-mb",
+        "200"
+      ]
+    },
+    "c-s0-w15-o200-r1": {
+      "deps": [],
+      "args": [
+        "--work",
+        "15",
+        "--serial-fraction",
+        "0",
+        "--output-mb",
+        "200"
+      ]
+    },
+    "p-m1-r0": {
+      "deps": [],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "1"
+      ]
+    },
+    "q-m1-r0": {
+      "deps": [
+        "p-m1-r0"
+      ],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "p-m1-r1": {
+      "deps": [],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "1"
+      ]
+    },
+    "q-m1-r1": {
+      "deps": [
+        "p-m1-r1"
+      ],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "p-m10-r0": {
+      "deps": [],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "10"
+      ]
+    },
+    "q-m10-r0": {
+      "deps": [
+        "p-m10-r0"
+      ],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "p-m10-r1": {
+      "deps": [],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "10"
+      ]
+    },
+    "q-m10-r1": {
+      "deps": [
+        "p-m10-r1"
+      ],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "p-m50-r0": {
+      "deps": [],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "50"
+      ]
+    },
+    "q-m50-r0": {
+      "deps": [
+        "p-m50-r0"
+      ],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "p-m50-r1": {
+      "deps": [],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "50"
+      ]
+    },
+    "q-m50-r1": {
+      "deps": [
+        "p-m50-r1"
+      ],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "p-m250-r0": {
+      "deps": [],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "250"
+      ]
+    },
+    "q-m250-r0": {
+      "deps": [
+        "p-m250-r0"
+      ],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "0"
+      ]
+    },
+    "p-m250-r1": {
+      "deps": [],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "250"
+      ]
+    },
+    "q-m250-r1": {
+      "deps": [
+        "p-m250-r1"
+      ],
+      "args": [
+        "--work",
+        "0.05",
+        "--serial-fraction",
+        "1",
+        "--output-mb",
+        "0"
+      ]
+    }
+  },
+  "vms": [
+    {
+      "id": "c7i.2xlarge-0",
+      "type": "c7i.2xlarge",
+      "tasks": [
+        "c-s1-w5-o0-r0",
+        "c-s1-w40-o200-r0",
+        "c-s1-w15-o50-r0",
+        "c-s1-w5-o50-r1",
+        "c-s0-w5-o200-r2",
+        "c-s1-w40-o0-r1",
+        "c-s1-w5-o200-r2",
+        "c-s0-w15-o50-r0",
+        "c-s0-w5-o50-r1",
+        "p-m1-r0",
+        "p-m10-r0",
+        "p-m50-r0",
+        "p-m250-r0",
+        "q-m1-r1",
+        "q-m10-r1",
+        "q-m50-r1",
+        "q-m250-r1"
+      ]
+    },
+    {
+      "id": "c7i.2xlarge-1",
+      "type": "c7i.2xlarge",
+      "tasks": [
+        "c-s1-w40-o50-r2",
+        "c-s0-w40-o0-r1",
+        "c-s0-w5-o0-r0",
+        "c-s1-w15-o0-r2",
+        "c-s0-w40-o50-r2",
+        "c-s0-w40-o200-r0",
+        "c-s1-w15-o200-r1",
+        "c-s0-w15-o200-r1",
+        "c-s0-w15-o0-r2",
+        "p-m1-r1",
+        "p-m10-r1",
+        "p-m50-r1",
+        "p-m250-r1",
+        "q-m1-r0",
+        "q-m10-r0",
+        "q-m50-r0",
+        "q-m250-r0"
+      ]
+    }
+  ]
+}

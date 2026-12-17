@@ -1,0 +1,19 @@
+# Terraform (keep infra/terraform/.terraform.lock.hcl)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+terraform.tfvars
+backend.tf
+
+__pycache__/
+.venv/
+*.egg-info/
+
+# rebuilt results (scripts/rebuild-results.sh) and derived run files
+build/
+runs/*/replay.json
+
+# datasets (large; uploaded to S3 for the runs)
+data/

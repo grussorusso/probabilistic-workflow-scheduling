@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eposs-runner"
+version = "0.1.0"
+description = "Coordinator and worker agent executing EPOSS scheduling plans on EC2"
+# Amazon Linux 2023 ships Python 3.9: keep the code compatible with it.
+requires-python = ">=3.9"
+dependencies = ["redis>=4.5", "boto3"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+eposs-agent = "eposs_runner.agent:main"
+eposs-coordinator = "eposs_runner.coordinator:main"
+
+[tool.setuptools]
+packages = ["eposs_runner"]

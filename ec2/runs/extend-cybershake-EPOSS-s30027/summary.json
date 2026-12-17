@@ -1,0 +1,1534 @@
+{
+  "run_id": "extend-cybershake-EPOSS-s30027",
+  "plan_name": "cybershake-EPOSS-d360",
+  "plan_sha256": "43b0d8562152df47a18039720d83f0affbc73770567cd7842f48bcfd99a6d62f",
+  "seed": 30027,
+  "status": "ok",
+  "error": null,
+  "billing": {
+    "period_s": 1.0,
+    "min_s": 60.0
+  },
+  "started_at": "2026-12-14T19:19:35.315380+00:00",
+  "deadline_s": 360.0,
+  "tasks": {
+    "extract_0": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [],
+      "needs_upload": true,
+      "sampled": {
+        "work": 17.158169981875847
+      },
+      "dispatched": 0.00045418739318847656,
+      "status": "done",
+      "t": {
+        "done": 13.004522800445557,
+        "exec_end": 12.54691219329834,
+        "exec_start": 0.002252340316772461,
+        "read_end": 0.002234935760498047,
+        "read_start": 0.002233266830444336,
+        "received": 0.0012900829315185547,
+        "write_end": 13.004367113113403,
+        "write_start": 12.547159671783447
+      },
+      "seen": 13.005570411682129,
+      "d": {
+        "exec_s": 12.544704255999989,
+        "read_s": 5.740000119658362e-07,
+        "total_s": 13.00252415,
+        "write_s": 0.4572060500000248
+      },
+      "read_bytes": 0,
+      "write_bytes": 163431141,
+      "output_bytes": 163431141,
+      "uploaded": true,
+      "remote_inputs": [],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "extract_1": {
+      "vm": "c6a.xlarge-0",
+      "deps": [],
+      "needs_upload": true,
+      "sampled": {
+        "work": 6.179591258029454
+      },
+      "dispatched": 1.6927719116210938e-05,
+      "status": "done",
+      "t": {
+        "done": 6.928161144256592,
+        "exec_end": 6.385140419006348,
+        "exec_start": 0.001603841781616211,
+        "read_end": 0.0015861988067626953,
+        "read_start": 0.0015845298767089844,
+        "received": 0.0007703304290771484,
+        "write_end": 6.927960395812988,
+        "write_start": 6.385361433029175
+      },
+      "seen": 6.929016590118408,
+      "d": {
+        "exec_s": 6.383364476999986,
+        "read_s": 5.900000132896821e-07,
+        "total_s": 6.926594172999955,
+        "write_s": 0.5425817459999962
+      },
+      "read_bytes": 0,
+      "write_bytes": 163431141,
+      "output_bytes": 163431141,
+      "uploaded": true,
+      "remote_inputs": [],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_0": {
+      "vm": "c5.large-1",
+      "deps": [
+        "synth_0"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 0.16231696902765133
+      },
+      "dispatched": 86.2200174331665,
+      "status": "done",
+      "t": {
+        "done": 86.82950925827026,
+        "exec_end": 86.79731893539429,
+        "exec_start": 86.29788017272949,
+        "read_end": 86.29786038398743,
+        "read_start": 86.22118902206421,
+        "received": 86.22069048881531,
+        "write_end": 86.82938480377197,
+        "write_start": 86.79772615432739
+      },
+      "seen": 86.83159375190735,
+      "d": {
+        "exec_s": 0.49943411600003174,
+        "read_s": 0.07666907300000503,
+        "total_s": 0.6084880869999552,
+        "write_s": 0.03165584300001001
+      },
+      "read_bytes": 21051,
+      "write_bytes": 181,
+      "output_bytes": 181,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_0"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_1": {
+      "vm": "c5.large-0",
+      "deps": [
+        "synth_1"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 5.6787629739844645
+      },
+      "dispatched": 15.276814222335815,
+      "status": "done",
+      "t": {
+        "done": 23.033804893493652,
+        "exec_end": 22.966897010803223,
+        "exec_start": 15.395276069641113,
+        "read_end": 15.395256519317627,
+        "read_start": 15.278019905090332,
+        "received": 15.277348518371582,
+        "write_end": 23.033661127090454,
+        "write_start": 22.967098474502563
+      },
+      "seen": 23.0347638130188,
+      "d": {
+        "exec_s": 7.571569985999986,
+        "read_s": 0.11723374700000022,
+        "total_s": 7.7559284110000135,
+        "write_s": 0.06655978799994955
+      },
+      "read_bytes": 21051,
+      "write_bytes": 181,
+      "output_bytes": 181,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_1"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_10": {
+      "vm": "c5.large-1",
+      "deps": [
+        "synth_10"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 11.117217009623685
+      },
+      "dispatched": 27.42818546295166,
+      "status": "done",
+      "t": {
+        "done": 42.19642615318298,
+        "exec_end": 42.129570960998535,
+        "exec_start": 27.49475359916687,
+        "read_end": 27.494735956192017,
+        "read_start": 27.42898464202881,
+        "received": 27.42854952812195,
+        "write_end": 42.196295976638794,
+        "write_start": 42.12978506088257
+      },
+      "seen": 42.19728636741638,
+      "d": {
+        "exec_s": 14.634711390000007,
+        "read_s": 0.0657493049999971,
+        "total_s": 14.767496396000013,
+        "write_s": 0.06650789100001475
+      },
+      "read_bytes": 21052,
+      "write_bytes": 182,
+      "output_bytes": 182,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_10"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_11": {
+      "vm": "c5.large-2",
+      "deps": [
+        "synth_11"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 15.928807316019956
+      },
+      "dispatched": 38.70695233345032,
+      "status": "done",
+      "t": {
+        "done": 59.75319695472717,
+        "exec_end": 59.685832262039185,
+        "exec_start": 38.828102827072144,
+        "read_end": 38.82808232307434,
+        "read_start": 38.7080864906311,
+        "received": 38.70749640464783,
+        "write_end": 59.753021478652954,
+        "write_start": 59.68603587150574
+      },
+      "seen": 59.75405144691467,
+      "d": {
+        "exec_s": 20.857576299000016,
+        "read_s": 0.11999317100003282,
+        "total_s": 21.045147799000006,
+        "write_s": 0.06698284700001977
+      },
+      "read_bytes": 21052,
+      "write_bytes": 182,
+      "output_bytes": 182,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_11"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_12": {
+      "vm": "c5.large-1",
+      "deps": [
+        "synth_12"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 5.378129194905988
+      },
+      "dispatched": 60.039567708969116,
+      "status": "done",
+      "t": {
+        "done": 67.36648941040039,
+        "exec_end": 67.30037426948547,
+        "exec_start": 60.114306926727295,
+        "read_end": 60.114288568496704,
+        "read_start": 60.0403037071228,
+        "received": 60.03990578651428,
+        "write_end": 67.3663682937622,
+        "write_start": 67.30057668685913
+      },
+      "seen": 67.36737489700317,
+      "d": {
+        "exec_s": 7.186014849000003,
+        "read_s": 0.07398276399999304,
+        "total_s": 7.326299151000001,
+        "write_s": 0.06578780000000961
+      },
+      "read_bytes": 21052,
+      "write_bytes": 182,
+      "output_bytes": 182,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_12"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_2": {
+      "vm": "c5.large-0",
+      "deps": [
+        "synth_2"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 17.98596818917051
+      },
+      "dispatched": 33.09322714805603,
+      "status": "done",
+      "t": {
+        "done": 56.772963762283325,
+        "exec_end": 56.70287561416626,
+        "exec_start": 33.22662425041199,
+        "read_end": 33.2266058921814,
+        "read_start": 33.094520568847656,
+        "received": 33.09385013580322,
+        "write_end": 56.772820472717285,
+        "write_start": 56.70315861701965
+      },
+      "seen": 56.77389740943909,
+      "d": {
+        "exec_s": 23.476098250999996,
+        "read_s": 0.13208249100000558,
+        "total_s": 23.67848021200001,
+        "write_s": 0.06965843500000801
+      },
+      "read_bytes": 21051,
+      "write_bytes": 181,
+      "output_bytes": 181,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_2"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_3": {
+      "vm": "c5.large-1",
+      "deps": [
+        "synth_3"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 14.316062460878783
+      },
+      "dispatched": 67.36808633804321,
+      "status": "done",
+      "t": {
+        "done": 86.21401715278625,
+        "exec_end": 86.14253687858582,
+        "exec_start": 67.43667650222778,
+        "read_end": 67.43665766716003,
+        "read_start": 67.36880373954773,
+        "received": 67.36841464042664,
+        "write_end": 86.21386408805847,
+        "write_start": 86.14275169372559
+      },
+      "seen": 86.21882629394531,
+      "d": {
+        "exec_s": 18.705727754999998,
+        "read_s": 0.06785215000002154,
+        "total_s": 18.845241115999954,
+        "write_s": 0.07110918300003277
+      },
+      "read_bytes": 21051,
+      "write_bytes": 181,
+      "output_bytes": 181,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_3"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_4": {
+      "vm": "c5.large-1",
+      "deps": [
+        "synth_4"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 1.7432812424560655
+      },
+      "dispatched": 42.19856905937195,
+      "status": "done",
+      "t": {
+        "done": 44.82094073295593,
+        "exec_end": 44.79031229019165,
+        "exec_start": 42.26658606529236,
+        "read_end": 42.26656889915466,
+        "read_start": 42.1993362903595,
+        "received": 42.198888540267944,
+        "write_end": 44.820815563201904,
+        "write_start": 44.790515422821045
+      },
+      "seen": 44.82179021835327,
+      "d": {
+        "exec_s": 2.523706527999991,
+        "read_s": 0.06723061099995675,
+        "total_s": 2.6217502439999976,
+        "write_s": 0.030296276999990823
+      },
+      "read_bytes": 21051,
+      "write_bytes": 181,
+      "output_bytes": 181,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_4"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_5": {
+      "vm": "c5.large-1",
+      "deps": [
+        "synth_5"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 11.432330746240481
+      },
+      "dispatched": 44.82319235801697,
+      "status": "done",
+      "t": {
+        "done": 60.037635803222656,
+        "exec_end": 59.952903032302856,
+        "exec_start": 44.88332796096802,
+        "read_end": 44.88330960273743,
+        "read_start": 44.82408332824707,
+        "received": 44.82354927062988,
+        "write_end": 60.03751182556152,
+        "write_start": 59.95315957069397
+      },
+      "seen": 60.038442611694336,
+      "d": {
+        "exec_s": 15.069465922999996,
+        "read_s": 0.05922379999998384,
+        "total_s": 15.213693856999953,
+        "write_s": 0.0843485490000262
+      },
+      "read_bytes": 21051,
+      "write_bytes": 181,
+      "output_bytes": 181,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_5"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_6": {
+      "vm": "c5.large-1",
+      "deps": [
+        "synth_6"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 7.58149064659224
+      },
+      "dispatched": 17.187259912490845,
+      "status": "done",
+      "t": {
+        "done": 27.421478509902954,
+        "exec_end": 27.35628318786621,
+        "exec_start": 17.307747840881348,
+        "read_end": 17.307727813720703,
+        "read_start": 17.18820571899414,
+        "received": 17.187682151794434,
+        "write_end": 27.421329259872437,
+        "write_start": 27.35648250579834
+      },
+      "seen": 27.422351121902466,
+      "d": {
+        "exec_s": 10.048461992,
+        "read_s": 0.11951995700002271,
+        "total_s": 10.233395388999952,
+        "write_s": 0.06484338699999626
+      },
+      "read_bytes": 21051,
+      "write_bytes": 181,
+      "output_bytes": 181,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_6"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_7": {
+      "vm": "c5.large-0",
+      "deps": [
+        "synth_7"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 3.0380253705660003
+      },
+      "dispatched": 67.14985609054565,
+      "status": "done",
+      "t": {
+        "done": 71.38969826698303,
+        "exec_end": 71.35997748374939,
+        "exec_start": 67.22065258026123,
+        "read_end": 67.22063493728638,
+        "read_start": 67.1509439945221,
+        "received": 67.15037846565247,
+        "write_end": 71.3895936012268,
+        "write_start": 71.36017870903015
+      },
+      "seen": 71.39057779312134,
+      "d": {
+        "exec_s": 4.1392969249999965,
+        "read_s": 0.069688976000009,
+        "total_s": 4.238877376999994,
+        "write_s": 0.029412538000030963
+      },
+      "read_bytes": 21051,
+      "write_bytes": 181,
+      "output_bytes": 181,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_7"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_8": {
+      "vm": "c7i.2xlarge-1",
+      "deps": [
+        "synth_8"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 16.06095951966195
+      },
+      "dispatched": 38.70788288116455,
+      "status": "done",
+      "t": {
+        "done": 60.54399752616882,
+        "exec_end": 60.47768521308899,
+        "exec_start": 38.77749419212341,
+        "read_end": 38.77747464179993,
+        "read_start": 38.70937752723694,
+        "received": 38.708534955978394,
+        "write_end": 60.54388236999512,
+        "write_start": 60.477890491485596
+      },
+      "seen": 60.54559087753296,
+      "d": {
+        "exec_s": 21.700252844000033,
+        "read_s": 0.06809587800000827,
+        "total_s": 21.834827168999993,
+        "write_s": 0.06598945299998604
+      },
+      "read_bytes": 21051,
+      "write_bytes": 181,
+      "output_bytes": 181,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_8"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "peak_9": {
+      "vm": "c5.large-0",
+      "deps": [
+        "synth_9"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 7.754088675170107
+      },
+      "dispatched": 56.77525305747986,
+      "status": "done",
+      "t": {
+        "done": 67.14810609817505,
+        "exec_end": 67.08156704902649,
+        "exec_start": 56.83953356742859,
+        "read_end": 56.83951663970947,
+        "read_start": 56.776254177093506,
+        "received": 56.77570605278015,
+        "write_end": 67.14798903465271,
+        "write_start": 67.08176517486572
+      },
+      "seen": 67.14896416664124,
+      "d": {
+        "exec_s": 10.241966488000003,
+        "read_s": 0.06326044700000466,
+        "total_s": 10.371930854000027,
+        "write_s": 0.06622118399997134
+      },
+      "read_bytes": 21051,
+      "write_bytes": 181,
+      "output_bytes": 181,
+      "uploaded": true,
+      "remote_inputs": [
+        "synth_9"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "synth_0": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "extract_0"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 18.109261600910934
+      },
+      "dispatched": 32.36992025375366,
+      "status": "done",
+      "t": {
+        "done": 37.287744760513306,
+        "exec_end": 37.25741243362427,
+        "exec_start": 32.37114953994751,
+        "read_end": 32.3711371421814,
+        "read_start": 32.3711359500885,
+        "received": 32.37025475502014,
+        "write_end": 37.28763151168823,
+        "write_start": 37.25762414932251
+      },
+      "seen": 37.28873920440674,
+      "d": {
+        "exec_s": 4.886277784000015,
+        "read_s": 4.1900000269379234e-07,
+        "total_s": 4.916794930000037,
+        "write_s": 0.030004992000044695
+      },
+      "read_bytes": 0,
+      "write_bytes": 21051,
+      "output_bytes": 21051,
+      "uploaded": true,
+      "remote_inputs": [],
+      "local_inputs": [
+        "extract_0"
+      ],
+      "exit_code": 0
+    },
+    "synth_1": {
+      "vm": "c7i.2xlarge-1",
+      "deps": [
+        "extract_0"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 4.448131257822245
+      },
+      "dispatched": 13.007763147354126,
+      "status": "done",
+      "t": {
+        "done": 15.274527311325073,
+        "exec_end": 15.23155426979065,
+        "exec_start": 13.466553211212158,
+        "read_end": 13.466530561447144,
+        "read_start": 13.009937524795532,
+        "received": 13.008666515350342,
+        "write_end": 15.274396181106567,
+        "write_start": 15.231754302978516
+      },
+      "seen": 15.275598764419556,
+      "d": {
+        "exec_s": 1.7650050039999883,
+        "read_s": 0.45659259100000327,
+        "total_s": 2.2648571949999905,
+        "write_s": 0.04263964599999781
+      },
+      "read_bytes": 163431141,
+      "write_bytes": 21051,
+      "output_bytes": 21051,
+      "uploaded": true,
+      "remote_inputs": [
+        "extract_0"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "synth_10": {
+      "vm": "c7i.2xlarge-1",
+      "deps": [
+        "extract_1"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 24.616721149732154
+      },
+      "dispatched": 15.277209758758545,
+      "status": "done",
+      "t": {
+        "done": 23.234737157821655,
+        "exec_end": 23.164079427719116,
+        "exec_start": 15.62548828125,
+        "read_end": 15.625464916229248,
+        "read_start": 15.278367280960083,
+        "received": 15.277657270431519,
+        "write_end": 23.234611988067627,
+        "write_start": 23.164301872253418
+      },
+      "seen": 23.235780954360962,
+      "d": {
+        "exec_s": 7.538613087999977,
+        "read_s": 0.3470970770000008,
+        "total_s": 7.9565287180000155,
+        "write_s": 0.07030718099997557
+      },
+      "read_bytes": 163431141,
+      "write_bytes": 21052,
+      "output_bytes": 21052,
+      "uploaded": true,
+      "remote_inputs": [
+        "extract_1"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "synth_11": {
+      "vm": "c7i.2xlarge-1",
+      "deps": [
+        "extract_1"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 50.876952997896396
+      },
+      "dispatched": 23.237231969833374,
+      "status": "done",
+      "t": {
+        "done": 38.7051899433136,
+        "exec_end": 38.62905478477478,
+        "exec_start": 23.615390300750732,
+        "read_end": 23.61536955833435,
+        "read_start": 23.23840069770813,
+        "received": 23.237708568572998,
+        "write_end": 38.70507001876831,
+        "write_start": 38.629270792007446
+      },
+      "seen": 38.706096172332764,
+      "d": {
+        "exec_s": 15.013708624000003,
+        "read_s": 0.37696862000001374,
+        "total_s": 15.46696134299998,
+        "write_s": 0.07579666499998439
+      },
+      "read_bytes": 163431141,
+      "write_bytes": 21052,
+      "output_bytes": 21052,
+      "uploaded": true,
+      "remote_inputs": [
+        "extract_1"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "synth_12": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "extract_1"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 34.85541426932667
+      },
+      "dispatched": 17.18763256072998,
+      "status": "done",
+      "t": {
+        "done": 26.9284451007843,
+        "exec_end": 26.86136531829834,
+        "exec_start": 17.516320943832397,
+        "read_end": 17.516299962997437,
+        "read_start": 17.18848991394043,
+        "received": 17.18796396255493,
+        "write_end": 26.928296327590942,
+        "write_start": 26.861586809158325
+      },
+      "seen": 26.929540157318115,
+      "d": {
+        "exec_s": 9.345077384000035,
+        "read_s": 0.3278096889999915,
+        "total_s": 9.740142999,
+        "write_s": 0.06670666700000538
+      },
+      "read_bytes": 163431141,
+      "write_bytes": 21052,
+      "output_bytes": 21052,
+      "uploaded": true,
+      "remote_inputs": [
+        "extract_1"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "synth_2": {
+      "vm": "c6a.xlarge-1",
+      "deps": [
+        "extract_0"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 31.313757367395944
+      },
+      "dispatched": 13.006524324417114,
+      "status": "done",
+      "t": {
+        "done": 33.09090232849121,
+        "exec_end": 33.017311573028564,
+        "exec_start": 13.593259811401367,
+        "read_end": 13.593241691589355,
+        "read_start": 13.008270740509033,
+        "received": 13.007193088531494,
+        "write_end": 33.09079718589783,
+        "write_start": 33.01753282546997
+      },
+      "seen": 33.09180998802185,
+      "d": {
+        "exec_s": 19.423712129999956,
+        "read_s": 0.5849594400000342,
+        "total_s": 20.082644809999977,
+        "write_s": 0.07326133899999832
+      },
+      "read_bytes": 163431141,
+      "write_bytes": 21051,
+      "output_bytes": 21051,
+      "uploaded": true,
+      "remote_inputs": [
+        "extract_0"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "synth_3": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "extract_0"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 15.054430777442763
+      },
+      "dispatched": 26.93168354034424,
+      "status": "done",
+      "t": {
+        "done": 30.98760175704956,
+        "exec_end": 30.953460693359375,
+        "exec_start": 26.933419704437256,
+        "read_end": 26.933407068252563,
+        "read_start": 26.933405876159668,
+        "received": 26.932350635528564,
+        "write_end": 30.987500190734863,
+        "write_start": 30.95365071296692
+      },
+      "seen": 30.988616466522217,
+      "d": {
+        "exec_s": 4.020053694000012,
+        "read_s": 4.030000013699464e-07,
+        "total_s": 4.054397211000037,
+        "write_s": 0.0338466449999828
+      },
+      "read_bytes": 0,
+      "write_bytes": 21051,
+      "output_bytes": 21051,
+      "uploaded": true,
+      "remote_inputs": [],
+      "local_inputs": [
+        "extract_0"
+      ],
+      "exit_code": 0
+    },
+    "synth_4": {
+      "vm": "c6a.xlarge-2",
+      "deps": [
+        "extract_0"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 23.793710278041843
+      },
+      "dispatched": 17.20478320121765,
+      "status": "done",
+      "t": {
+        "done": 32.689552307128906,
+        "exec_end": 32.61606693267822,
+        "exec_start": 17.696197509765625,
+        "read_end": 17.696179389953613,
+        "read_start": 17.205580234527588,
+        "received": 17.205153226852417,
+        "write_end": 32.68944334983826,
+        "write_start": 32.616290807724
+      },
+      "seen": 32.69039702415466,
+      "d": {
+        "exec_s": 14.919159742000033,
+        "read_s": 0.49057408700002725,
+        "total_s": 15.48340705999999,
+        "write_s": 0.07314665100000184
+      },
+      "read_bytes": 163431141,
+      "write_bytes": 21051,
+      "output_bytes": 21051,
+      "uploaded": true,
+      "remote_inputs": [
+        "extract_0"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "synth_5": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "extract_0"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 4.216292989392002
+      },
+      "dispatched": 30.99059271812439,
+      "status": "done",
+      "t": {
+        "done": 32.36747908592224,
+        "exec_end": 32.33279085159302,
+        "exec_start": 30.992247819900513,
+        "read_end": 30.99223566055298,
+        "read_start": 30.992234706878662,
+        "received": 30.991259336471558,
+        "write_end": 32.367353677749634,
+        "write_start": 32.33300161361694
+      },
+      "seen": 32.368358850479126,
+      "d": {
+        "exec_s": 1.340545786000007,
+        "read_s": 3.0199998946045525e-07,
+        "total_s": 1.375405919000002,
+        "write_s": 0.03434850999997252
+      },
+      "read_bytes": 0,
+      "write_bytes": 21051,
+      "output_bytes": 21051,
+      "uploaded": true,
+      "remote_inputs": [],
+      "local_inputs": [
+        "extract_0"
+      ],
+      "exit_code": 0
+    },
+    "synth_6": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "extract_0"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 15.477101925963947
+      },
+      "dispatched": 13.007304668426514,
+      "status": "done",
+      "t": {
+        "done": 17.184749126434326,
+        "exec_end": 17.14564538002014,
+        "exec_start": 13.008378744125366,
+        "read_end": 13.008368492126465,
+        "read_start": 13.008367776870728,
+        "received": 13.007817268371582,
+        "write_end": 17.184597730636597,
+        "write_start": 17.14584493637085
+      },
+      "seen": 17.185723304748535,
+      "d": {
+        "exec_s": 4.137279841000009,
+        "read_s": 2.7300001192998025e-07,
+        "total_s": 4.176556869000024,
+        "write_s": 0.03875012999998262
+      },
+      "read_bytes": 0,
+      "write_bytes": 21051,
+      "output_bytes": 21051,
+      "uploaded": true,
+      "remote_inputs": [],
+      "local_inputs": [
+        "extract_0"
+      ],
+      "exit_code": 0
+    },
+    "synth_7": {
+      "vm": "c6a.xlarge-2",
+      "deps": [
+        "extract_0"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 5.060569024553074
+      },
+      "dispatched": 13.006913661956787,
+      "status": "done",
+      "t": {
+        "done": 17.20244002342224,
+        "exec_end": 17.166789531707764,
+        "exec_start": 13.59860634803772,
+        "read_end": 13.598588228225708,
+        "read_start": 13.008031368255615,
+        "received": 13.007447957992554,
+        "write_end": 17.202333688735962,
+        "write_start": 17.167006969451904
+      },
+      "seen": 17.2032253742218,
+      "d": {
+        "exec_s": 3.568012313000054,
+        "read_s": 0.5905267789999584,
+        "total_s": 4.194442821999985,
+        "write_s": 0.035323349999998754
+      },
+      "read_bytes": 163431141,
+      "write_bytes": 21051,
+      "output_bytes": 21051,
+      "uploaded": true,
+      "remote_inputs": [
+        "extract_0"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "synth_8": {
+      "vm": "c6a.xlarge-0",
+      "deps": [
+        "extract_1"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 11.834855003757735
+      },
+      "dispatched": 6.929643392562866,
+      "status": "done",
+      "t": {
+        "done": 14.390896081924438,
+        "exec_end": 14.307029724121094,
+        "exec_start": 6.931296110153198,
+        "read_end": 6.931284427642822,
+        "read_start": 6.931283235549927,
+        "received": 6.930468320846558,
+        "write_end": 14.390787601470947,
+        "write_start": 14.307365894317627
+      },
+      "seen": 14.391761064529419,
+      "d": {
+        "exec_s": 7.3755350249999765,
+        "read_s": 4.799999828719592e-07,
+        "total_s": 7.459603352000045,
+        "write_s": 0.08341705700001967
+      },
+      "read_bytes": 0,
+      "write_bytes": 21051,
+      "output_bytes": 21051,
+      "uploaded": true,
+      "remote_inputs": [],
+      "local_inputs": [
+        "extract_1"
+      ],
+      "exit_code": 0
+    },
+    "synth_9": {
+      "vm": "m6i.xlarge-0",
+      "deps": [
+        "extract_1"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "work": 38.90656932928876
+      },
+      "dispatched": 6.930112600326538,
+      "status": "done",
+      "t": {
+        "done": 34.17410445213318,
+        "exec_end": 34.11021852493286,
+        "exec_start": 7.431599378585815,
+        "read_end": 7.431579828262329,
+        "read_start": 6.931340217590332,
+        "received": 6.9306745529174805,
+        "write_end": 34.17400097846985,
+        "write_start": 34.110406160354614
+      },
+      "seen": 34.174951791763306,
+      "d": {
+        "exec_s": 26.678617385000052,
+        "read_s": 0.5002380980000112,
+        "total_s": 27.242956411000023,
+        "write_s": 0.06359221499997147
+      },
+      "read_bytes": 163431141,
+      "write_bytes": 21051,
+      "output_bytes": 21051,
+      "uploaded": true,
+      "remote_inputs": [
+        "extract_1"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "zip1": {
+      "vm": "c6a.xlarge-0",
+      "deps": [
+        "synth_0",
+        "synth_1",
+        "synth_10",
+        "synth_11",
+        "synth_12",
+        "synth_2",
+        "synth_3",
+        "synth_4",
+        "synth_5",
+        "synth_6",
+        "synth_7",
+        "synth_8",
+        "synth_9"
+      ],
+      "needs_upload": false,
+      "sampled": {
+        "work": 129.46572425419964
+      },
+      "dispatched": 38.70744037628174,
+      "status": "done",
+      "t": {
+        "done": 162.4952552318573,
+        "exec_end": 162.49492287635803,
+        "exec_start": 39.16114902496338,
+        "read_end": 39.161128282547,
+        "read_start": 38.70940566062927,
+        "received": 38.708255767822266,
+        "write_end": 162.49514389038086,
+        "write_start": 162.4951410293579
+      },
+      "seen": 162.49612641334534,
+      "d": {
+        "exec_s": 123.33048365000008,
+        "read_s": 0.4517088730000296,
+        "total_s": 123.78291016299994,
+        "write_s": 1.0999999631167157e-06
+      },
+      "read_bytes": 252615,
+      "write_bytes": 0,
+      "output_bytes": 105958685,
+      "uploaded": false,
+      "remote_inputs": [
+        "synth_0",
+        "synth_1",
+        "synth_10",
+        "synth_11",
+        "synth_12",
+        "synth_2",
+        "synth_3",
+        "synth_4",
+        "synth_5",
+        "synth_6",
+        "synth_7",
+        "synth_9"
+      ],
+      "local_inputs": [
+        "synth_8"
+      ],
+      "exit_code": 0
+    },
+    "zip2": {
+      "vm": "c6a.xlarge-0",
+      "deps": [
+        "peak_0",
+        "peak_1",
+        "peak_10",
+        "peak_11",
+        "peak_12",
+        "peak_2",
+        "peak_3",
+        "peak_4",
+        "peak_5",
+        "peak_6",
+        "peak_7",
+        "peak_8",
+        "peak_9"
+      ],
+      "needs_upload": false,
+      "sampled": {
+        "work": 55.137622869117756
+      },
+      "dispatched": 162.49627256393433,
+      "status": "done",
+      "t": {
+        "done": 215.48335099220276,
+        "exec_end": 215.48301935195923,
+        "exec_start": 162.95448851585388,
+        "read_end": 162.9544701576233,
+        "read_start": 162.49870038032532,
+        "received": 162.49780797958374,
+        "write_end": 215.48323774337769,
+        "write_start": 215.48323488235474
+      },
+      "seen": 215.48427605628967,
+      "d": {
+        "exec_s": 52.52712998599998,
+        "read_s": 0.4557562469999539,
+        "total_s": 52.98349477399995,
+        "write_s": 1.0900000688707223e-06
+      },
+      "read_bytes": 2356,
+      "write_bytes": 0,
+      "output_bytes": 2369860,
+      "uploaded": false,
+      "remote_inputs": [
+        "peak_0",
+        "peak_1",
+        "peak_10",
+        "peak_11",
+        "peak_12",
+        "peak_2",
+        "peak_3",
+        "peak_4",
+        "peak_5",
+        "peak_6",
+        "peak_7",
+        "peak_8",
+        "peak_9"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    }
+  },
+  "vms": {
+    "c5.large-0": {
+      "type": "c5.large",
+      "tasks": [
+        "peak_1",
+        "peak_2",
+        "peak_9",
+        "peak_7"
+      ],
+      "instance_id": "i-01ded3a4dde82282a",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": 6.68e-07,
+        "rms_offset_s": 9.788e-06,
+        "synced": true,
+        "system_offset_s": 8.03e-07,
+        "wait_s": 0.001
+      },
+      "lease_start": 15.277348518371582,
+      "lease_end": 71.38969826698303,
+      "lease_s": 56.11234974861145,
+      "billed_s": 60.0,
+      "cost_usd": 0.0016166666666666666
+    },
+    "c5.large-1": {
+      "type": "c5.large",
+      "tasks": [
+        "peak_6",
+        "peak_10",
+        "peak_4",
+        "peak_5",
+        "peak_12",
+        "peak_3",
+        "peak_0"
+      ],
+      "instance_id": "i-0fc4a156202279855",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": -9.019e-06,
+        "rms_offset_s": 1.8179e-05,
+        "synced": true,
+        "system_offset_s": 4.07e-06,
+        "wait_s": 0.002
+      },
+      "lease_start": 17.187682151794434,
+      "lease_end": 86.82950925827026,
+      "lease_s": 69.64182710647583,
+      "billed_s": 70.0,
+      "cost_usd": 0.0018861111111111112
+    },
+    "c5.large-2": {
+      "type": "c5.large",
+      "tasks": [
+        "peak_11"
+      ],
+      "instance_id": "i-077df93376baf9453",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": -1.7596e-05,
+        "rms_offset_s": 1.7105e-05,
+        "synced": true,
+        "system_offset_s": -1.8e-08,
+        "wait_s": 0.002
+      },
+      "lease_start": 38.70749640464783,
+      "lease_end": 59.75319695472717,
+      "lease_s": 21.045700550079346,
+      "billed_s": 60.0,
+      "cost_usd": 0.0016166666666666666
+    },
+    "c6a.xlarge-0": {
+      "type": "c6a.xlarge",
+      "tasks": [
+        "extract_1",
+        "synth_8",
+        "zip1",
+        "zip2"
+      ],
+      "instance_id": "i-074ef3f4205b6925b",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": 2.18e-07,
+        "rms_offset_s": 3.8974e-05,
+        "synced": true,
+        "system_offset_s": -4.82e-07,
+        "wait_s": 0.002
+      },
+      "lease_start": 0.0007703304290771484,
+      "lease_end": 215.48335099220276,
+      "lease_s": 215.48258066177368,
+      "billed_s": 216.0,
+      "cost_usd": 0.010499999999999999
+    },
+    "c6a.xlarge-1": {
+      "type": "c6a.xlarge",
+      "tasks": [
+        "synth_2"
+      ],
+      "instance_id": "i-085c406db7bacfcda",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": 1.436e-06,
+        "rms_offset_s": 0.000266516,
+        "synced": true,
+        "system_offset_s": -1.099e-06,
+        "wait_s": 0.002
+      },
+      "lease_start": 13.007193088531494,
+      "lease_end": 33.09090232849121,
+      "lease_s": 20.083709239959717,
+      "billed_s": 60.0,
+      "cost_usd": 0.002916666666666667
+    },
+    "c6a.xlarge-2": {
+      "type": "c6a.xlarge",
+      "tasks": [
+        "synth_7",
+        "synth_4"
+      ],
+      "instance_id": "i-0358d22cf264ca543",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": 2.645e-06,
+        "rms_offset_s": 0.000138487,
+        "synced": true,
+        "system_offset_s": -2.871e-06,
+        "wait_s": 0.002
+      },
+      "lease_start": 13.007447957992554,
+      "lease_end": 32.689552307128906,
+      "lease_s": 19.682104349136353,
+      "billed_s": 60.0,
+      "cost_usd": 0.002916666666666667
+    },
+    "c7i.2xlarge-0": {
+      "type": "c7i.2xlarge",
+      "tasks": [
+        "extract_0",
+        "synth_6",
+        "synth_12",
+        "synth_3",
+        "synth_5",
+        "synth_0"
+      ],
+      "instance_id": "i-02333f9ff9f09442c",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": 3.71e-07,
+        "rms_offset_s": 4.6874e-05,
+        "synced": true,
+        "system_offset_s": -4.13e-07,
+        "wait_s": 0.002
+      },
+      "lease_start": 0.0012900829315185547,
+      "lease_end": 37.287744760513306,
+      "lease_s": 37.28645467758179,
+      "billed_s": 60.0,
+      "cost_usd": 0.006783333333333333
+    },
+    "c7i.2xlarge-1": {
+      "type": "c7i.2xlarge",
+      "tasks": [
+        "synth_1",
+        "synth_10",
+        "synth_11",
+        "peak_8"
+      ],
+      "instance_id": "i-09f05b53267281850",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": 8.976e-06,
+        "rms_offset_s": 3.4826e-05,
+        "synced": true,
+        "system_offset_s": -1.4949e-05,
+        "wait_s": 0.002
+      },
+      "lease_start": 13.008666515350342,
+      "lease_end": 60.54399752616882,
+      "lease_s": 47.53533101081848,
+      "billed_s": 60.0,
+      "cost_usd": 0.006783333333333333
+    },
+    "m6i.xlarge-0": {
+      "type": "m6i.xlarge",
+      "tasks": [
+        "synth_9"
+      ],
+      "instance_id": "i-09d7b8acf90525285",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": 3.39e-07,
+        "rms_offset_s": 9.8053e-05,
+        "synced": true,
+        "system_offset_s": -1.15e-07,
+        "wait_s": 0.001
+      },
+      "lease_start": 6.9306745529174805,
+      "lease_end": 34.17410445213318,
+      "lease_s": 27.2434298992157,
+      "billed_s": 60.0,
+      "cost_usd": 0.0038333333333333336
+    }
+  },
+  "agents": {
+    "c5.large-0": {
+      "vm_id": "c5.large-0",
+      "vm_type": "c5.large",
+      "vcpus": "2",
+      "hostname": "ip-10-42-0-196.eu-central-1.compute.internal",
+      "instance_id": "i-01ded3a4dde82282a",
+      "instance_type": "c5.large",
+      "code_id": "20261214T154303Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797275582.5172265",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "c5.large-1": {
+      "vm_id": "c5.large-1",
+      "vm_type": "c5.large",
+      "vcpus": "2",
+      "hostname": "ip-10-42-0-248.eu-central-1.compute.internal",
+      "instance_id": "i-0fc4a156202279855",
+      "instance_type": "c5.large",
+      "code_id": "20261214T154303Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797275582.6748013",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "c5.large-2": {
+      "vm_id": "c5.large-2",
+      "vm_type": "c5.large",
+      "vcpus": "2",
+      "hostname": "ip-10-42-0-157.eu-central-1.compute.internal",
+      "instance_id": "i-077df93376baf9453",
+      "instance_type": "c5.large",
+      "code_id": "20261214T154303Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797275580.9740388",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "c6a.xlarge-0": {
+      "vm_id": "c6a.xlarge-0",
+      "vm_type": "c6a.xlarge",
+      "vcpus": "4",
+      "hostname": "ip-10-42-0-15.eu-central-1.compute.internal",
+      "instance_id": "i-074ef3f4205b6925b",
+      "instance_type": "c6a.xlarge",
+      "code_id": "20261214T154303Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797275581.393255",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "c6a.xlarge-1": {
+      "vm_id": "c6a.xlarge-1",
+      "vm_type": "c6a.xlarge",
+      "vcpus": "4",
+      "hostname": "ip-10-42-0-25.eu-central-1.compute.internal",
+      "instance_id": "i-085c406db7bacfcda",
+      "instance_type": "c6a.xlarge",
+      "code_id": "20261214T154303Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797275581.5910113",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "c6a.xlarge-2": {
+      "vm_id": "c6a.xlarge-2",
+      "vm_type": "c6a.xlarge",
+      "vcpus": "4",
+      "hostname": "ip-10-42-0-49.eu-central-1.compute.internal",
+      "instance_id": "i-0358d22cf264ca543",
+      "instance_type": "c6a.xlarge",
+      "code_id": "20261214T154303Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797275579.8511217",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "c7i.2xlarge-0": {
+      "vm_id": "c7i.2xlarge-0",
+      "vm_type": "c7i.2xlarge",
+      "vcpus": "8",
+      "hostname": "ip-10-42-0-123.eu-central-1.compute.internal",
+      "instance_id": "i-02333f9ff9f09442c",
+      "instance_type": "c7i.2xlarge",
+      "code_id": "20261214T154303Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797275581.3972213",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "c7i.2xlarge-1": {
+      "vm_id": "c7i.2xlarge-1",
+      "vm_type": "c7i.2xlarge",
+      "vcpus": "8",
+      "hostname": "ip-10-42-0-89.eu-central-1.compute.internal",
+      "instance_id": "i-09f05b53267281850",
+      "instance_type": "c7i.2xlarge",
+      "code_id": "20261214T154303Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797275580.970757",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "m6i.xlarge-0": {
+      "vm_id": "m6i.xlarge-0",
+      "vm_type": "m6i.xlarge",
+      "vcpus": "4",
+      "hostname": "ip-10-42-0-88.eu-central-1.compute.internal",
+      "instance_id": "i-09d7b8acf90525285",
+      "instance_type": "m6i.xlarge",
+      "code_id": "20261214T154303Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797275581.3548043",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    }
+  },
+  "makespan_s": 215.48335099220276,
+  "cost_usd": 0.03885277777777778,
+  "met_deadline": true,
+  "checks": {
+    "ok": true,
+    "problems": {
+      "order": [],
+      "transfers": [],
+      "phases": []
+    },
+    "dispatch_latency_s": {
+      "max": 0.0015354156494140625,
+      "mean": 0.0005790233612060547
+    }
+  }
+}

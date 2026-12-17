@@ -1,0 +1,33 @@
+{
+  "format": "eposs-campaign/1",
+  "name": "icpcp-pilot",
+  "description": "IC-PCP pilot on Epigenomics (d=660 s) and CyberShake (d=360 s). Seeds as in the EPOSS and MOHEFT runs (10000+i, 30000+i), so the runs pair with them. Counts towards the runs per workflow.",
+  "plans": {
+    "trackA": "plans/A-ICPCP-d660.json",
+    "cybershake": "plans/CS-ICPCP-d360.json"
+  },
+  "run_options": {
+    "timeout": 1800,
+    "agent_timeout": 300,
+    "prepare_timeout": 900
+  },
+  "max_consecutive_failures": 3,
+  "blocks": [
+    {
+      "plan": "trackA",
+      "seeds": [
+        10000,
+        10001,
+        10002
+      ]
+    },
+    {
+      "plan": "cybershake",
+      "seeds": [
+        30000,
+        30001,
+        30002
+      ]
+    }
+  ]
+}

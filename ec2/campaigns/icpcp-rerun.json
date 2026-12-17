@@ -1,0 +1,17 @@
+{
+ "format": "eposs-campaign/1",
+ "name": "icpcp-rerun",
+ "description": "Rerun of icpcp-trackA-s10024, which hit the 1800 s run timeout (maps_3 drew 1383 s of work on a c5.large). Same plan and seed, timeout 3600 s.",
+ "plans": {
+  "trackA": "plans/A-ICPCP-d660.json"
+ },
+ "run_options": {
+  "timeout": 3600,
+  "agent_timeout": 300,
+  "prepare_timeout": 900
+ },
+ "max_consecutive_failures": 1,
+ "blocks": [
+  {"plan": "trackA", "seeds": [10024]}
+ ]
+}

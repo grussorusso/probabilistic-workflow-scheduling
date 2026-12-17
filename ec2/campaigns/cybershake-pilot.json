@@ -1,0 +1,33 @@
+{
+ "format": "eposs-campaign/1",
+ "name": "cybershake-pilot",
+ "description": "Track A machinery on CyberShake (scale 0.25, Track A calibration) pilot, d=360 s. Run i of every algorithm uses seed 30000+i. Counts towards the campaign if the plans are kept.",
+ "plans": {
+  "EPOSS": "plans/CS-EPOSS-d360.json",
+  "MOHEFT": "plans/CS-MOHEFT-d360.json"
+ },
+ "run_options": {
+  "timeout": 1800,
+  "agent_timeout": 300,
+  "prepare_timeout": 900
+ },
+ "max_consecutive_failures": 3,
+ "blocks": [
+  {
+   "plan": "EPOSS",
+   "seeds": [
+    30000,
+    30001,
+    30002
+   ]
+  },
+  {
+   "plan": "MOHEFT",
+   "seeds": [
+    30000,
+    30001,
+    30002
+   ]
+  }
+ ]
+}

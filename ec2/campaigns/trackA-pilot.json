@@ -1,0 +1,33 @@
+{
+ "format": "eposs-campaign/1",
+ "name": "trackA-pilot",
+ "description": "Track A pilot, d=660 s. Run i of every algorithm uses seed 10000+i (common task draws). Counts towards the campaign if the plans are kept.",
+ "plans": {
+  "MOHEFT": "plans/A-MOHEFT-d660.json",
+  "EPOSS": "plans/A-EPOSS-d660.json"
+ },
+ "run_options": {
+  "timeout": 1800,
+  "agent_timeout": 300,
+  "prepare_timeout": 900
+ },
+ "max_consecutive_failures": 3,
+ "blocks": [
+  {
+   "plan": "EPOSS",
+   "seeds": [
+    10000,
+    10001,
+    10002
+   ]
+  },
+  {
+   "plan": "MOHEFT",
+   "seeds": [
+    10000,
+    10001,
+    10002
+   ]
+  }
+ ]
+}

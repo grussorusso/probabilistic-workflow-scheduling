@@ -1,0 +1,71 @@
+#!/bin/bash
+# First-boot provisioning of an EPOSS PoC worker (Amazon Linux 2023).
+# Runs once per instance (cloud-init user data).
+set -euxo pipefail
+exec > >(tee -a /var/log/eposs-provision.log) 2>&1
+
+# Docker, plus the ECR credential helper so `docker pull` works with the
+# instance role and no `docker login`.
+dnf -y install docker amazon-ecr-credential-helper python3 python3-pip jq
+systemctl enable --now docker
+usermod -aG docker ec2-user
+
+for home in /root /home/ec2-user; do
+  mkdir -p "$home/.docker"
+  echo '{"credsStore": "ecr-login"}' > "$home/.docker/config.json"
+done
+chown -R ec2-user:ec2-user /home/ec2-user/.docker
+
+# Time sync: AL2023's chrony already uses the Amazon Time Sync Service
+# (169.254.169.123); just make sure it is running.
+systemctl enable --now chronyd
+
+# Local work directory for task inputs/outputs of co-located tasks.
+mkdir -p /var/lib/eposs/work
+chown -R ec2-user:ec2-user /var/lib/eposs
+
+# Static identity and configuration, read by the worker agent.
+mkdir -p /etc/eposs
+cat > /etc/eposs/worker.env <<'EOF'
+EPOSS_ROLE=worker
+EPOSS_PROJECT=${project}
+EPOSS_VM_ID=${vm_id}
+EPOSS_VM_TYPE=${vm_type}
+EPOSS_VM_INDEX=${vm_index}
+EPOSS_BUCKET=${bucket}
+EPOSS_COORDINATOR_HOST=${coordinator_host}
+EPOSS_WORK_DIR=/var/lib/eposs/work
+EPOSS_REDIS_URL=redis://${coordinator_host}:6379/0
+AWS_REGION=${region}
+AWS_DEFAULT_REGION=${region}
+EOF
+
+${runner_setup}
+# The agent: registers with the coordinator's Redis at every boot.
+cat > /etc/systemd/system/eposs-agent.service <<'EOF'
+[Unit]
+Description=EPOSS worker agent
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+StartLimitIntervalSec=0
+
+[Service]
+EnvironmentFile=/etc/eposs/worker.env
+ExecStartPre=-/usr/local/bin/eposs-update-code
+ExecStart=/opt/eposs/venv/bin/eposs-agent
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl daemon-reload
+systemctl enable eposs-agent
+
+touch /var/lib/eposs/provisioned
+
+%{ if stop_when_done ~}
+# Leave the pool stopped: instance_initiated_shutdown_behavior = "stop".
+shutdown -h +1 "EPOSS worker provisioned; stopping until needed" || true
+%{ endif ~}

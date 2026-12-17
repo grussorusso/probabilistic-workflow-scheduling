@@ -1,0 +1,102 @@
+{
+ "format": "eposs-campaign/1",
+ "name": "trackA",
+ "description": "Track A campaign, d=660 s: with the pilot, 25 EPOSS, 25 MOHEFT, 10 HEFT runs in interleaved blocks. Run i of every algorithm uses seed 10000+i.",
+ "plans": {
+  "MOHEFT": "plans/A-MOHEFT-d660.json",
+  "EPOSS": "plans/A-EPOSS-d660.json",
+  "HEFT": "plans/A-HEFT-d660.json"
+ },
+ "run_options": {
+  "timeout": 1800,
+  "agent_timeout": 300,
+  "prepare_timeout": 900
+ },
+ "max_consecutive_failures": 3,
+ "blocks": [
+  {
+   "plan": "EPOSS",
+   "seeds": [
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011,
+    10012,
+    10013
+   ]
+  },
+  {
+   "plan": "MOHEFT",
+   "seeds": [
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011,
+    10012,
+    10013
+   ]
+  },
+  {
+   "plan": "HEFT",
+   "seeds": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004
+   ]
+  },
+  {
+   "plan": "EPOSS",
+   "seeds": [
+    10014,
+    10015,
+    10016,
+    10017,
+    10018,
+    10019,
+    10020,
+    10021,
+    10022,
+    10023,
+    10024
+   ]
+  },
+  {
+   "plan": "MOHEFT",
+   "seeds": [
+    10014,
+    10015,
+    10016,
+    10017,
+    10018,
+    10019,
+    10020,
+    10021,
+    10022,
+    10023,
+    10024
+   ]
+  },
+  {
+   "plan": "HEFT",
+   "seeds": [
+    10005,
+    10006,
+    10007,
+    10008,
+    10009
+   ]
+  }
+ ]
+}

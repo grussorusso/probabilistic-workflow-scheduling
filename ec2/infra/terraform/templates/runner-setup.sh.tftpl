@@ -1,0 +1,27 @@
+# --- EPOSS runner (agent/coordinator code) ---------------------------------
+# Python venv with the dependencies; the runner itself is published to
+# s3://${bucket}/code/ by scripts/deploy-code.sh and (re)installed by
+# eposs-update-code, which runs before every agent start (so a code update
+# needs no AMI rebuild or instance replacement).
+# (AL2023's default python3 is 3.9, no longer supported by boto3.)
+dnf -y install python3.13
+python3.13 -m venv /opt/eposs/venv
+/opt/eposs/venv/bin/pip install --quiet --upgrade pip
+/opt/eposs/venv/bin/pip install --quiet redis boto3
+
+cat > /usr/local/bin/eposs-update-code <<'EOF'
+#!/bin/bash
+# Install the latest runner build from S3 if it differs from the installed one.
+set -euo pipefail
+latest=$(aws s3 cp --region ${region} "s3://${bucket}/code/LATEST" - 2>/dev/null) || {
+  echo "eposs-update-code: no code published yet" >&2; exit 0; }
+current=$(cat /opt/eposs/code.id 2>/dev/null || true)
+[[ "$latest" == "$current" ]] && exit 0
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+aws s3 cp --quiet --region ${region} "s3://${bucket}/code/$latest" "$tmp/"
+/opt/eposs/venv/bin/pip install --quiet --no-deps --force-reinstall "$tmp"/*.whl
+echo "$latest" > /opt/eposs/code.id
+echo "eposs-update-code: installed $latest" >&2
+EOF
+chmod +x /usr/local/bin/eposs-update-code

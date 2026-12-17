@@ -1,0 +1,12 @@
+# Optional remote state (e.g. to share it with colleagues). The state bucket
+# must exist beforehand and must NOT be the data bucket managed here.
+# Copy to backend.tf and run: terraform init -migrate-state
+
+terraform {
+  backend "s3" {
+    bucket       = "CHANGE-ME-terraform-state"
+    key          = "eposs-poc/terraform.tfstate"
+    region       = "eu-central-1"
+    use_lockfile = true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format": "eposs-plan/1",
+  "name": "hello5",
+  "meta": {
+    "description": "Hand-written 5-task plan on 3 VM types (stage 2 exit test). t1 -> {t2, t3} -> t4 -> t5. Uploads expected for t1 (t3 is remote), t3 and t4; none for t2 (its successor t4 is on the same VM) and t5 (exit task)."
+  },
+  "vm_types": {
+    "c5.large": {"price_per_hour": 0.097},
+    "c6a.xlarge": {"price_per_hour": 0.175},
+    "m6i.xlarge": {"price_per_hour": 0.230}
+  },
+  "defaults": {"image": "testtask", "timeout_s": 300},
+  "tasks": {
+    "t1": {"deps": [],           "args": ["--seconds", "4", "--out-mb", "20"]},
+    "t2": {"deps": ["t1"],       "args": ["--seconds", "6", "--out-mb", "5"]},
+    "t3": {"deps": ["t1"],       "args": ["--seconds", "3", "--out-mb", "50"]},
+    "t4": {"deps": ["t2", "t3"], "args": ["--seconds", "5", "--out-mb", "10"]},
+    "t5": {"deps": ["t4"],       "args": ["--seconds", "2", "--out-mb", "1"]}
+  },
+  "vms": [
+    {"id": "c6a.xlarge-0", "type": "c6a.xlarge", "tasks": ["t1", "t2", "t4"]},
+    {"id": "c5.large-0",   "type": "c5.large",   "tasks": ["t3"]},
+    {"id": "m6i.xlarge-0", "type": "m6i.xlarge", "tasks": ["t5"]}
+  ],
+  "deadline_s": 60
+}

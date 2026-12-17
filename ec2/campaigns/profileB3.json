@@ -1,0 +1,53 @@
+{
+  "format": "eposs-campaign/1",
+  "name": "profileB3",
+  "description": "Profiling of the machine-learning pipeline: measurement plans profileB2-f0/f1 (half the assemble consumers read the 450 MiB input from the next VM of their type; F0/F1 swap the halves), 6 runs, seeds 5-10, each run in its own block so the VMs restart and usually change hosts. Fit: profiling/fit_track_b.py runs/profileB3-F* --id trackB-3t --tpe-startup 10 -o profiling/profile_b3t.json.",
+  "plans": {
+    "F0": "plans/profileB2-f0.json",
+    "F1": "plans/profileB2-f1.json"
+  },
+  "run_options": {
+    "timeout": 5400,
+    "agent_timeout": 300,
+    "prepare_timeout": 900
+  },
+  "max_consecutive_failures": 1,
+  "blocks": [
+    {
+      "plan": "F0",
+      "seeds": [
+        5
+      ]
+    },
+    {
+      "plan": "F1",
+      "seeds": [
+        6
+      ]
+    },
+    {
+      "plan": "F0",
+      "seeds": [
+        7
+      ]
+    },
+    {
+      "plan": "F1",
+      "seeds": [
+        8
+      ]
+    },
+    {
+      "plan": "F0",
+      "seeds": [
+        9
+      ]
+    },
+    {
+      "plan": "F1",
+      "seeds": [
+        10
+      ]
+    }
+  ]
+}

@@ -55,16 +55,23 @@ class ICPCP:
                 n = cp
 
             print(f"PCP is {PCP}")
-            
+
             # assign path
             # find vm type cheapest to execute the path
+            # An instance is applicable if, with the path inserted, every task
+            # assigned so far still finishes by its LFT: a predecessor assigned
+            # later may finish after a task's earliest start and delay it (and
+            # the tasks after it on its instance), so the start times of the
+            # assigned tasks are recomputed (_retime) rather than kept as
+            # assigned.
             min_cost = float("inf")
             min_vm = None
-            min_ast = None
+            min_times = None
+            min_seqs = None
             for vm in I:
-                feasible = True
                 _ast = {}
-                # Compute actual finish times
+                # tentative start times, which only place the path in the
+                # instance's sequence
                 _est = 0.0
                 cost = 0.0
                 for i,task in enumerate(PCP):
@@ -72,37 +79,53 @@ class ICPCP:
                         _est = est[task]
                     _est, _ = self.min_schedulable_time (task, vm, self.sol.vm_schedule[vm], job, _est)
                     _ast[task] = _est
-                    _eft = _est + self.pred.exec_time(task[0], job, vm[0])
-                    if _eft > lft[task]:
-                        feasible = False
-                        break
-                    _est = _eft
+                    _est = _est + self.pred.exec_time(task[0], job, vm[0])
                     cost += self.pred.exec_time(task[0], job, vm[0]) * vm[0].cost
-                if not feasible:
+                seqs = {v: [e.task for e in sorted(self.sol.vm_schedule[v])]
+                        for v in self.sol.vm_schedule if self.sol.vm_schedule[v]}
+                old = [(e.est, 0, e.task) for e in self.sol.vm_schedule[vm]]
+                new = [(_ast[t], 1, t) for t in PCP]
+                seqs[vm] = [t for _, _, t in sorted(old + new, key=lambda x: (x[0], x[1]))]
+                times = self._retime(job, seqs, eft)
+                if times is None or any(f > lft[t] + 1e-9 for t, (_, f) in times.items()):
                     continue
                 if cost < min_cost:
                     min_cost = cost
                     min_vm = vm
-                    min_ast = _ast
+                    min_times = times
+                    min_seqs = seqs
 
             if min_vm is None:
                 return False
-            
+
             for task in PCP:
-                ast[task] = min_ast[task]
-                est[task] = min_ast[task]
-                eft[task] = min_ast[task] + self.pred.exec_time(task[0], job, min_vm[0])
-                print(f"Scheduling {task} to {min_vm} [{ast[task]}-{eft[task]}]")
-                self.sol.add_scheduled_subtask(task, min_vm, ast[task], eft[task])
                 assigned.add(task)
+                self.sol.subtask2instance[task] = min_vm
+            for v in self.sol.vm_schedule:
+                self.sol.vm_schedule[v] = [ScheduleEntry(t, *min_times[t]) for t in min_seqs.get(v, [])]
+            for t, (s, f) in min_times.items():
+                ast[t], est[t], eft[t] = s, s, f
+            for task in PCP:
+                print(f"Scheduling {task} to {min_vm} [{ast[task]}-{eft[task]}]")
+
+            # Update the LFT of the predecessors from each path task's latest start
+            # time on its instance (LFT - its time there), as in IC-PCP, last
+            # task first so that the path tasks' own LFTs are tightened before their
+            # parents are assigned; consecutive path tasks share the instance (no
+            # transfer). Using the assigned (earliest) start time instead left a
+            # predecessor outside the path no room (e.g. the other branch of a
+            # fork-join), and no schedule was found at any deadline.
+            prev = {PCP[i]: PCP[i - 1] for i in range(1, len(PCP))}
+            for task in reversed(PCP):
+                lst = lft[task] - (eft[task] - ast[task])
+                for pred in job.predecessors(task):
+                    comm = 0.0 if prev.get(task) == pred else self.avg_communication_cost(pred, task, job)
+                    lft[pred] = min(lft[pred], lst - comm)
 
             for task in PCP:
                 for succ in job.successors(task):
                     est[succ] = max(est[succ], eft[task] + self.avg_communication_cost(task, succ, job))
                     eft[succ] = est[succ] + self.min_computation_cost(succ, job)
-                # update LFT for predecessors
-                for pred in job.predecessors(task):
-                    lft[pred] = min(lft[pred], ast[task] - self.avg_communication_cost(pred, task, job))
                 ok = self.assign_parents(task, job, deadline, assigned, ast, est, eft, lft)
                 if not ok:
                     return False
@@ -168,6 +191,57 @@ class ICPCP:
                 print(entries)
 
         return self.sol.copy()
+
+    def _retime (self, job, seqs, eft):
+        """
+        Start and finish times of the assigned tasks, given each instance's
+        task sequence (seqs: instance -> tasks in order), as simulate() runs
+        them. A task starts when its assigned predecessors have finished and
+        the previous task on its instance has finished, and not before the
+        earliest finish of its unassigned predecessors (eft) plus the average
+        transfer. It then occupies its instance for the slowest read of a
+        remote input, its execution (with the startup overhead if it is the
+        first on its instance), and the upload of its output if a
+        successor is on another instance (or not assigned yet).
+        Returns {task: (start, finish)}, or None if the sequences contradict
+        the dependencies.
+        """
+        where = {t: vm for vm, seq in seqs.items() for t in seq}
+        g = nx.DiGraph()
+        g.add_nodes_from(where)
+        for t in where:
+            for p in job.predecessors(t):
+                if p in where:
+                    g.add_edge(p, t)
+        prev = {}
+        for seq in seqs.values():
+            for a, b in zip(seq, seq[1:]):
+                g.add_edge(a, b)
+                prev[b] = a
+        try:
+            order = list(nx.topological_sort(g))
+        except nx.NetworkXUnfeasible:
+            return None
+        times = {}
+        for t in order:
+            vm = where[t]
+            s = times[prev[t]][1] if t in prev else 0.0
+            read = 0.0
+            for p in job.predecessors(t):
+                if self.is_virtual_node(p):
+                    continue
+                if p in where:
+                    s = max(s, times[p][1])
+                    if where[p] != vm:
+                        read = max(read, self.pred.data_reading_time(p[0], t[0], vm[0]))
+                else:
+                    s = max(s, eft[p] + self.avg_communication_cost(p, t, job))
+            write = any(not self.is_virtual_node(c) and where.get(c) != vm
+                        for c in job.successors(t))
+            d = read + self.pred.exec_time(t[0], job, vm[0], first_on_the_machine=t not in prev) + \
+                (self.pred.data_writing_time(t[0], vm[0]) if write else 0.0)
+            times[t] = (s, s + d)
+        return times
 
     def min_schedulable_time (self, n, vm, curr_schedule, job, t0=0.0):
         # sort scheduled slots

@@ -1,0 +1,1076 @@
+{
+  "run_id": "trackB5-HEFT-s20282",
+  "plan_name": "trackB5-HEFT-d270",
+  "plan_sha256": "8e561a31467e8e3fe3ace86a2b9751e6619a193397234a2b39b09422bc01eabb",
+  "seed": 20282,
+  "status": "ok",
+  "error": null,
+  "billing": {
+    "period_s": 1.0,
+    "min_s": 60.0
+  },
+  "started_at": "2026-12-16T01:05:52.920303+00:00",
+  "deadline_s": 270.0,
+  "tasks": {
+    "assemble": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "prep_std",
+        "prep_fe",
+        "split"
+      ],
+      "needs_upload": true,
+      "dispatched": 10.602871894836426,
+      "status": "done",
+      "t": {
+        "done": 16.168747425079346,
+        "exec_end": 15.442815065383911,
+        "exec_start": 11.067793607711792,
+        "read_end": 11.06777048110962,
+        "read_start": 10.60503339767456,
+        "received": 10.603881120681763,
+        "write_end": 16.168548583984375,
+        "write_start": 15.443025588989258
+      },
+      "seen": 16.169829845428467,
+      "d": {
+        "exec_s": 4.375033019,
+        "read_s": 0.4627364680000028,
+        "total_s": 5.563989807999974,
+        "write_s": 0.7255224550000321
+      },
+      "read_bytes": 224000516,
+      "write_bytes": 474000887,
+      "output_bytes": 474000887,
+      "uploaded": true,
+      "remote_inputs": [
+        "prep_std"
+      ],
+      "local_inputs": [
+        "prep_fe",
+        "split"
+      ],
+      "exit_code": 0
+    },
+    "infer_0": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "refit",
+        "assemble"
+      ],
+      "needs_upload": false,
+      "dispatched": 183.1135413646698,
+      "status": "done",
+      "t": {
+        "done": 188.298663854599,
+        "exec_end": 188.2983455657959,
+        "exec_start": 183.1152365207672,
+        "read_end": 183.11522388458252,
+        "read_start": 183.11522269248962,
+        "received": 183.1143822669983,
+        "write_end": 188.29855918884277,
+        "write_start": 188.29855680465698
+      },
+      "seen": 188.30501079559326,
+      "d": {
+        "exec_s": 5.183122805000039,
+        "read_s": 3.300000344097498e-07,
+        "total_s": 5.183621055000003,
+        "write_s": 9.90999978967011e-07
+      },
+      "read_bytes": 0,
+      "write_bytes": 0,
+      "output_bytes": 2000434,
+      "uploaded": false,
+      "remote_inputs": [],
+      "local_inputs": [
+        "refit",
+        "assemble"
+      ],
+      "exit_code": 0
+    },
+    "infer_1": {
+      "vm": "c7i.2xlarge-1",
+      "deps": [
+        "refit",
+        "assemble"
+      ],
+      "needs_upload": true,
+      "dispatched": 183.11391711235046,
+      "status": "done",
+      "t": {
+        "done": 192.20057439804077,
+        "exec_end": 192.10363268852234,
+        "exec_start": 184.26228952407837,
+        "read_end": 184.2622652053833,
+        "read_start": 183.11529684066772,
+        "received": 183.1145088672638,
+        "write_end": 192.2004520893097,
+        "write_start": 192.10383939743042
+      },
+      "seen": 192.20151448249817,
+      "d": {
+        "exec_s": 7.841333108000072,
+        "read_s": 1.146965537999904,
+        "total_s": 9.085481676999962,
+        "write_s": 0.09660941200002071
+      },
+      "read_bytes": 477448808,
+      "write_bytes": 2000433,
+      "output_bytes": 2000433,
+      "uploaded": true,
+      "remote_inputs": [
+        "refit",
+        "assemble"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "infer_2": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "refit",
+        "assemble"
+      ],
+      "needs_upload": false,
+      "dispatched": 188.3090250492096,
+      "status": "done",
+      "t": {
+        "done": 193.5382981300354,
+        "exec_end": 193.53798174858093,
+        "exec_start": 188.31033301353455,
+        "read_end": 188.31032061576843,
+        "read_start": 188.31031966209412,
+        "received": 188.30960249900818,
+        "write_end": 193.53819394111633,
+        "write_start": 193.53819108009338
+      },
+      "seen": 193.54002833366394,
+      "d": {
+        "exec_s": 5.227662474999988,
+        "read_s": 3.359999709573458e-07,
+        "total_s": 5.228145641999959,
+        "write_s": 1.147000034507073e-06
+      },
+      "read_bytes": 0,
+      "write_bytes": 0,
+      "output_bytes": 2000434,
+      "uploaded": false,
+      "remote_inputs": [],
+      "local_inputs": [
+        "refit",
+        "assemble"
+      ],
+      "exit_code": 0
+    },
+    "infer_3": {
+      "vm": "c6a.xlarge-0",
+      "deps": [
+        "refit",
+        "assemble"
+      ],
+      "needs_upload": true,
+      "dispatched": 183.11290097236633,
+      "status": "done",
+      "t": {
+        "done": 195.2207145690918,
+        "exec_end": 195.13231205940247,
+        "exec_start": 184.6274778842926,
+        "read_end": 184.62745904922485,
+        "read_start": 183.11471509933472,
+        "received": 183.1137399673462,
+        "write_end": 195.2205445766449,
+        "write_start": 195.13252067565918
+      },
+      "seen": 195.221581697464,
+      "d": {
+        "exec_s": 10.504641701999958,
+        "read_s": 1.512714848000087,
+        "total_s": 12.106151910999984,
+        "write_s": 0.0880196010000418
+      },
+      "read_bytes": 477448808,
+      "write_bytes": 2000433,
+      "output_bytes": 2000433,
+      "uploaded": true,
+      "remote_inputs": [
+        "refit",
+        "assemble"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "ingest": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [],
+      "needs_upload": false,
+      "dispatched": 2.002716064453125e-05,
+      "status": "done",
+      "t": {
+        "done": 3.711080312728882,
+        "exec_end": 3.7107601165771484,
+        "exec_start": 0.0014462471008300781,
+        "read_end": 0.0014290809631347656,
+        "read_start": 0.0014271736145019531,
+        "received": 0.0007040500640869141,
+        "write_end": 3.710965633392334,
+        "write_start": 3.7109627723693848
+      },
+      "seen": 3.712829113006592,
+      "d": {
+        "exec_s": 3.70932398299999,
+        "read_s": 4.959999841958052e-07,
+        "total_s": 3.7098172270000305,
+        "write_s": 1.1870000093949784e-06
+      },
+      "read_bytes": 0,
+      "write_bytes": 0,
+      "output_bytes": 226000492,
+      "uploaded": false,
+      "remote_inputs": [],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "prep_fe": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "split"
+      ],
+      "needs_upload": false,
+      "dispatched": 7.120876789093018,
+      "status": "done",
+      "t": {
+        "done": 10.03028130531311,
+        "exec_end": 10.029962301254272,
+        "exec_start": 7.122512102127075,
+        "read_end": 7.122498989105225,
+        "read_start": 7.122497797012329,
+        "received": 7.121406555175781,
+        "write_end": 10.030174016952515,
+        "write_start": 10.030170917510986
+      },
+      "seen": 10.032524824142456,
+      "d": {
+        "exec_s": 2.9074571849999984,
+        "read_s": 3.6500000533123966e-07,
+        "total_s": 2.9079862970000363,
+        "write_s": 1.1719999974957318e-06
+      },
+      "read_bytes": 0,
+      "write_bytes": 0,
+      "output_bytes": 248000516,
+      "uploaded": false,
+      "remote_inputs": [],
+      "local_inputs": [
+        "split"
+      ],
+      "exit_code": 0
+    },
+    "prep_std": {
+      "vm": "c7i.2xlarge-1",
+      "deps": [
+        "split"
+      ],
+      "needs_upload": true,
+      "dispatched": 7.121507406234741,
+      "status": "done",
+      "t": {
+        "done": 10.598398447036743,
+        "exec_end": 10.151916742324829,
+        "exec_start": 7.6710205078125,
+        "read_end": 7.671000003814697,
+        "read_start": 7.122967720031738,
+        "received": 7.122055768966675,
+        "write_end": 10.598237037658691,
+        "write_start": 10.152158737182617
+      },
+      "seen": 10.602713346481323,
+      "d": {
+        "exec_s": 2.4808917290000068,
+        "read_s": 0.5480300100000477,
+        "total_s": 3.4756542029999764,
+        "write_s": 0.446074383999985
+      },
+      "read_bytes": 226000942,
+      "write_bytes": 224000516,
+      "output_bytes": 224000516,
+      "uploaded": true,
+      "remote_inputs": [
+        "split"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "refit": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "select",
+        "assemble"
+      ],
+      "needs_upload": true,
+      "dispatched": 169.31364011764526,
+      "status": "done",
+      "t": {
+        "done": 183.11166048049927,
+        "exec_end": 183.00924110412598,
+        "exec_start": 169.31538820266724,
+        "read_end": 169.3153760433197,
+        "read_start": 169.31537508964539,
+        "received": 169.31474018096924,
+        "write_end": 183.11153411865234,
+        "write_start": 183.00943565368652
+      },
+      "seen": 183.1127574443817,
+      "d": {
+        "exec_s": 13.693892566000045,
+        "read_s": 3.63000026482041e-07,
+        "total_s": 13.796474934999992,
+        "write_s": 0.10209645800000544
+      },
+      "read_bytes": 0,
+      "write_bytes": 3447921,
+      "output_bytes": 3447921,
+      "uploaded": true,
+      "remote_inputs": [],
+      "local_inputs": [
+        "select",
+        "assemble"
+      ],
+      "exit_code": 0
+    },
+    "report": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "infer_0",
+        "infer_1",
+        "infer_2",
+        "infer_3"
+      ],
+      "needs_upload": false,
+      "dispatched": 195.22172617912292,
+      "status": "done",
+      "t": {
+        "done": 195.70792961120605,
+        "exec_end": 195.70761561393738,
+        "exec_start": 195.4025981426239,
+        "read_end": 195.40257596969604,
+        "read_start": 195.22373175621033,
+        "received": 195.22266364097595,
+        "write_end": 195.70782947540283,
+        "write_start": 195.70782589912415
+      },
+      "seen": 195.70910024642944,
+      "d": {
+        "exec_s": 0.3050163819999625,
+        "read_s": 0.1788428570000633,
+        "total_s": 0.48446387399997093,
+        "write_s": 1.5870000424911268e-06
+      },
+      "read_bytes": 4000866,
+      "write_bytes": 0,
+      "output_bytes": 267,
+      "uploaded": false,
+      "remote_inputs": [
+        "infer_1",
+        "infer_3"
+      ],
+      "local_inputs": [
+        "infer_0",
+        "infer_2"
+      ],
+      "exit_code": 0
+    },
+    "select": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "train_hgb_0",
+        "train_hgb_1",
+        "train_xgb_0",
+        "train_xgb_1",
+        "train_rf_0",
+        "train_rf_1",
+        "train_mlp_0",
+        "train_mlp_1"
+      ],
+      "needs_upload": false,
+      "dispatched": 168.65033674240112,
+      "status": "done",
+      "t": {
+        "done": 169.31175804138184,
+        "exec_end": 169.31139612197876,
+        "exec_start": 168.94851446151733,
+        "read_end": 168.94849109649658,
+        "read_start": 168.65234994888306,
+        "received": 168.65119671821594,
+        "write_end": 169.31161785125732,
+        "write_start": 169.3116147518158
+      },
+      "seen": 169.31349182128906,
+      "d": {
+        "exec_s": 0.36288072900003954,
+        "read_s": 0.2961401920000526,
+        "total_s": 0.6597132709999869,
+        "write_s": 1.3879999869459425e-06
+      },
+      "read_bytes": 10172,
+      "write_bytes": 0,
+      "output_bytes": 1384,
+      "uploaded": false,
+      "remote_inputs": [
+        "train_hgb_0",
+        "train_hgb_1",
+        "train_xgb_0",
+        "train_rf_0",
+        "train_rf_1",
+        "train_mlp_0",
+        "train_mlp_1"
+      ],
+      "local_inputs": [
+        "train_xgb_1"
+      ],
+      "exit_code": 0
+    },
+    "split": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "ingest"
+      ],
+      "needs_upload": true,
+      "dispatched": 3.713017702102661,
+      "status": "done",
+      "t": {
+        "done": 7.116338014602661,
+        "exec_end": 6.512430906295776,
+        "exec_start": 3.7150962352752686,
+        "read_end": 3.7150824069976807,
+        "read_start": 3.715080738067627,
+        "received": 3.71419620513916,
+        "write_end": 7.116086006164551,
+        "write_start": 6.51264762878418
+      },
+      "seen": 7.120671033859253,
+      "d": {
+        "exec_s": 2.797341378999988,
+        "read_s": 7.069999696796003e-07,
+        "total_s": 3.4014169129999914,
+        "write_s": 0.603437428999996
+      },
+      "read_bytes": 0,
+      "write_bytes": 226000942,
+      "output_bytes": 226000942,
+      "uploaded": true,
+      "remote_inputs": [],
+      "local_inputs": [
+        "ingest"
+      ],
+      "exit_code": 0
+    },
+    "train_hgb_0": {
+      "vm": "m6i.xlarge-0",
+      "deps": [
+        "assemble"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "hpo_seed": 725416682.0,
+        "n_trials": 9.0
+      },
+      "dispatched": 16.172218084335327,
+      "status": "done",
+      "t": {
+        "done": 68.24825143814087,
+        "exec_end": 68.17879843711853,
+        "exec_start": 17.455487966537476,
+        "read_end": 17.455467462539673,
+        "read_start": 16.173261880874634,
+        "received": 16.172695636749268,
+        "write_end": 68.24809622764587,
+        "write_start": 68.17900156974792
+      },
+      "seen": 68.25133442878723,
+      "d": {
+        "exec_s": 50.72386934399998,
+        "read_s": 1.2822181119999527,
+        "total_s": 52.075769965000006,
+        "write_s": 0.06909237200000007
+      },
+      "read_bytes": 474000887,
+      "write_bytes": 1506,
+      "output_bytes": 1506,
+      "uploaded": true,
+      "remote_inputs": [
+        "assemble"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "train_hgb_1": {
+      "vm": "c7i.2xlarge-1",
+      "deps": [
+        "assemble"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "hpo_seed": 843203021.0,
+        "n_trials": 16.0
+      },
+      "dispatched": 16.171863794326782,
+      "status": "done",
+      "t": {
+        "done": 168.64872336387634,
+        "exec_end": 168.5776023864746,
+        "exec_start": 17.114492177963257,
+        "read_end": 17.114469528198242,
+        "read_start": 16.173457384109497,
+        "received": 16.172525882720947,
+        "write_end": 168.64860367774963,
+        "write_start": 168.5778045654297
+      },
+      "seen": 168.65016794204712,
+      "d": {
+        "exec_s": 151.462946784,
+        "read_s": 0.9410092100000043,
+        "total_s": 152.47532364,
+        "write_s": 0.07079615199995715
+      },
+      "read_bytes": 474000887,
+      "write_bytes": 2255,
+      "output_bytes": 2255,
+      "uploaded": true,
+      "remote_inputs": [
+        "assemble"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "train_mlp_0": {
+      "vm": "c6a.xlarge-2",
+      "deps": [
+        "assemble"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "hpo_seed": 685393943.0,
+        "n_trials": 5.0
+      },
+      "dispatched": 16.171086072921753,
+      "status": "done",
+      "t": {
+        "done": 48.144524812698364,
+        "exec_end": 48.07312536239624,
+        "exec_start": 17.69134545326233,
+        "read_end": 17.69132661819458,
+        "read_start": 16.172934770584106,
+        "received": 16.17176628112793,
+        "write_end": 48.144357442855835,
+        "write_start": 48.07334756851196
+      },
+      "seen": 48.1462664604187,
+      "d": {
+        "exec_s": 30.381261405999965,
+        "read_s": 1.5183640220000143,
+        "total_s": 31.971339996999973,
+        "write_s": 0.07100648700003376
+      },
+      "read_bytes": 474000887,
+      "write_bytes": 1136,
+      "output_bytes": 1136,
+      "uploaded": true,
+      "remote_inputs": [
+        "assemble"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "train_mlp_1": {
+      "vm": "c6a.xlarge-1",
+      "deps": [
+        "assemble"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "hpo_seed": 1020078672.0,
+        "n_trials": 4.0
+      },
+      "dispatched": 16.170631170272827,
+      "status": "done",
+      "t": {
+        "done": 42.2024405002594,
+        "exec_end": 42.13051795959473,
+        "exec_start": 17.711345195770264,
+        "read_end": 17.71132731437683,
+        "read_start": 16.17180895805359,
+        "received": 16.171093225479126,
+        "write_end": 42.20231366157532,
+        "write_start": 42.13074350357056
+      },
+      "seen": 42.204052448272705,
+      "d": {
+        "exec_s": 24.418611434000013,
+        "read_s": 1.5394816130000208,
+        "total_s": 26.030286967000052,
+        "write_s": 0.071566200999996
+      },
+      "read_bytes": 474000887,
+      "write_bytes": 1039,
+      "output_bytes": 1039,
+      "uploaded": true,
+      "remote_inputs": [
+        "assemble"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "train_rf_0": {
+      "vm": "m6i.xlarge-2",
+      "deps": [
+        "assemble"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "hpo_seed": 1341085573.0,
+        "n_trials": 11.0
+      },
+      "dispatched": 16.173071146011353,
+      "status": "done",
+      "t": {
+        "done": 71.92872595787048,
+        "exec_end": 71.8563163280487,
+        "exec_start": 17.46628165245056,
+        "read_end": 17.4662606716156,
+        "read_start": 16.174131870269775,
+        "received": 16.173527002334595,
+        "write_end": 71.92860794067383,
+        "write_start": 71.85658121109009
+      },
+      "seen": 71.92982816696167,
+      "d": {
+        "exec_s": 54.39122081700003,
+        "read_s": 1.2921551790000194,
+        "total_s": 55.75600585300003,
+        "write_s": 0.07202518299999383
+      },
+      "read_bytes": 474000887,
+      "write_bytes": 1701,
+      "output_bytes": 1701,
+      "uploaded": true,
+      "remote_inputs": [
+        "assemble"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "train_rf_1": {
+      "vm": "c6a.xlarge-0",
+      "deps": [
+        "assemble"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "hpo_seed": 1886442273.0,
+        "n_trials": 5.0
+      },
+      "dispatched": 16.16998267173767,
+      "status": "done",
+      "t": {
+        "done": 80.39274501800537,
+        "exec_end": 80.32577323913574,
+        "exec_start": 17.65204882621765,
+        "read_end": 17.652031660079956,
+        "read_start": 16.171711206436157,
+        "received": 16.170724391937256,
+        "write_end": 80.39262843132019,
+        "write_start": 80.32598638534546
+      },
+      "seen": 80.39362835884094,
+      "d": {
+        "exec_s": 62.672581561000015,
+        "read_s": 1.4802911610000251,
+        "total_s": 64.22027043500003,
+        "write_s": 0.06663891299996294
+      },
+      "read_bytes": 474000887,
+      "write_bytes": 1157,
+      "output_bytes": 1157,
+      "uploaded": true,
+      "remote_inputs": [
+        "assemble"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "train_xgb_0": {
+      "vm": "m6i.xlarge-1",
+      "deps": [
+        "assemble"
+      ],
+      "needs_upload": true,
+      "sampled": {
+        "hpo_seed": 1172403374.0,
+        "n_trials": 7.0
+      },
+      "dispatched": 16.172603607177734,
+      "status": "done",
+      "t": {
+        "done": 50.499701261520386,
+        "exec_end": 50.42591047286987,
+        "exec_start": 17.490068912506104,
+        "read_end": 17.49004888534546,
+        "read_start": 16.17370581626892,
+        "received": 16.17306351661682,
+        "write_end": 50.499571800231934,
+        "write_start": 50.426111936569214
+      },
+      "seen": 50.5006468296051,
+      "d": {
+        "exec_s": 32.93641747799995,
+        "read_s": 1.3163623259999895,
+        "total_s": 34.326783019000004,
+        "write_s": 0.07345884400001523
+      },
+      "read_bytes": 474000887,
+      "write_bytes": 1378,
+      "output_bytes": 1378,
+      "uploaded": true,
+      "remote_inputs": [
+        "assemble"
+      ],
+      "local_inputs": [],
+      "exit_code": 0
+    },
+    "train_xgb_1": {
+      "vm": "c7i.2xlarge-0",
+      "deps": [
+        "assemble"
+      ],
+      "needs_upload": false,
+      "sampled": {
+        "hpo_seed": 84857958.0,
+        "n_trials": 13.0
+      },
+      "dispatched": 16.171523571014404,
+      "status": "done",
+      "t": {
+        "done": 115.29094505310059,
+        "exec_end": 115.29059886932373,
+        "exec_start": 16.173015117645264,
+        "read_end": 16.173001527786255,
+        "read_start": 16.17300057411194,
+        "received": 16.172062873840332,
+        "write_end": 115.29083204269409,
+        "write_start": 115.29082870483398
+      },
+      "seen": 115.29285001754761,
+      "d": {
+        "exec_s": 99.11788354599997,
+        "read_s": 3.729999775714532e-07,
+        "total_s": 99.11843976300003,
+        "write_s": 1.5859999962231086e-06
+      },
+      "read_bytes": 0,
+      "write_bytes": 0,
+      "output_bytes": 1986,
+      "uploaded": false,
+      "remote_inputs": [],
+      "local_inputs": [
+        "assemble"
+      ],
+      "exit_code": 0
+    }
+  },
+  "vms": {
+    "c6a.xlarge-0": {
+      "type": "c6a.xlarge",
+      "tasks": [
+        "train_rf_1",
+        "infer_3"
+      ],
+      "instance_id": "i-044e4a05f034136af",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": -8.2e-07,
+        "rms_offset_s": 0.000238574,
+        "synced": true,
+        "system_offset_s": 1.127e-06,
+        "wait_s": 0.002
+      },
+      "lease_start": 16.170724391937256,
+      "lease_end": 195.2207145690918,
+      "lease_s": 179.04999017715454,
+      "billed_s": 180.0,
+      "cost_usd": 0.008749999999999999
+    },
+    "c6a.xlarge-1": {
+      "type": "c6a.xlarge",
+      "tasks": [
+        "train_mlp_1"
+      ],
+      "instance_id": "i-05e5b8c5c9ff591ae",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": 1.649e-06,
+        "rms_offset_s": 5.4686e-05,
+        "synced": true,
+        "system_offset_s": -1.495e-06,
+        "wait_s": 0.002
+      },
+      "lease_start": 16.171093225479126,
+      "lease_end": 42.2024405002594,
+      "lease_s": 26.031347274780273,
+      "billed_s": 60.0,
+      "cost_usd": 0.002916666666666667
+    },
+    "c6a.xlarge-2": {
+      "type": "c6a.xlarge",
+      "tasks": [
+        "train_mlp_0"
+      ],
+      "instance_id": "i-088a06283af313d78",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": -2.11e-07,
+        "rms_offset_s": 0.000256151,
+        "synced": true,
+        "system_offset_s": 8.73e-07,
+        "wait_s": 0.002
+      },
+      "lease_start": 16.17176628112793,
+      "lease_end": 48.144524812698364,
+      "lease_s": 31.972758531570435,
+      "billed_s": 60.0,
+      "cost_usd": 0.002916666666666667
+    },
+    "c7i.2xlarge-0": {
+      "type": "c7i.2xlarge",
+      "tasks": [
+        "ingest",
+        "split",
+        "prep_fe",
+        "assemble",
+        "train_xgb_1",
+        "select",
+        "refit",
+        "infer_0",
+        "infer_2",
+        "report"
+      ],
+      "instance_id": "i-06574eb5119d7d972",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": 1.038e-06,
+        "rms_offset_s": 5.5029e-05,
+        "synced": true,
+        "system_offset_s": -1.924e-06,
+        "wait_s": 0.002
+      },
+      "lease_start": 0.0007040500640869141,
+      "lease_end": 195.70792961120605,
+      "lease_s": 195.70722556114197,
+      "billed_s": 196.0,
+      "cost_usd": 0.022158888888888888
+    },
+    "c7i.2xlarge-1": {
+      "type": "c7i.2xlarge",
+      "tasks": [
+        "prep_std",
+        "train_hgb_1",
+        "infer_1"
+      ],
+      "instance_id": "i-023bf0d720376fc59",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": 7.07e-07,
+        "rms_offset_s": 3.2565e-05,
+        "synced": true,
+        "system_offset_s": -1.824e-06,
+        "wait_s": 0.002
+      },
+      "lease_start": 7.122055768966675,
+      "lease_end": 192.20057439804077,
+      "lease_s": 185.0785186290741,
+      "billed_s": 186.0,
+      "cost_usd": 0.021028333333333333
+    },
+    "m6i.xlarge-0": {
+      "type": "m6i.xlarge",
+      "tasks": [
+        "train_hgb_0"
+      ],
+      "instance_id": "i-0446541f236471d89",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": 3.01e-07,
+        "rms_offset_s": 4.0192e-05,
+        "synced": true,
+        "system_offset_s": -2.14e-07,
+        "wait_s": 0.001
+      },
+      "lease_start": 16.172695636749268,
+      "lease_end": 68.24825143814087,
+      "lease_s": 52.0755558013916,
+      "billed_s": 60.0,
+      "cost_usd": 0.0038333333333333336
+    },
+    "m6i.xlarge-1": {
+      "type": "m6i.xlarge",
+      "tasks": [
+        "train_xgb_0"
+      ],
+      "instance_id": "i-0cc343d7c183eed7c",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": -2.249e-06,
+        "rms_offset_s": 3.7869e-05,
+        "synced": true,
+        "system_offset_s": 1.534e-06,
+        "wait_s": 0.001
+      },
+      "lease_start": 16.17306351661682,
+      "lease_end": 50.499701261520386,
+      "lease_s": 34.326637744903564,
+      "billed_s": 60.0,
+      "cost_usd": 0.0038333333333333336
+    },
+    "m6i.xlarge-2": {
+      "type": "m6i.xlarge",
+      "tasks": [
+        "train_rf_0"
+      ],
+      "instance_id": "i-075e16ae5e457bbad",
+      "clock": {
+        "chrony": true,
+        "last_offset_s": 5.25e-07,
+        "rms_offset_s": 0.000105483,
+        "synced": true,
+        "system_offset_s": -3.3e-08,
+        "wait_s": 0.001
+      },
+      "lease_start": 16.173527002334595,
+      "lease_end": 71.92872595787048,
+      "lease_s": 55.75519895553589,
+      "billed_s": 60.0,
+      "cost_usd": 0.0038333333333333336
+    }
+  },
+  "agents": {
+    "c6a.xlarge-0": {
+      "vm_id": "c6a.xlarge-0",
+      "vm_type": "c6a.xlarge",
+      "vcpus": "4",
+      "hostname": "ip-10-42-0-152.eu-central-1.compute.internal",
+      "instance_id": "i-044e4a05f034136af",
+      "instance_type": "c6a.xlarge",
+      "code_id": "20261214T223539Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797382787.589959",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "c6a.xlarge-1": {
+      "vm_id": "c6a.xlarge-1",
+      "vm_type": "c6a.xlarge",
+      "vcpus": "4",
+      "hostname": "ip-10-42-0-31.eu-central-1.compute.internal",
+      "instance_id": "i-05e5b8c5c9ff591ae",
+      "instance_type": "c6a.xlarge",
+      "code_id": "20261214T223539Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797382787.2248635",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "c6a.xlarge-2": {
+      "vm_id": "c6a.xlarge-2",
+      "vm_type": "c6a.xlarge",
+      "vcpus": "4",
+      "hostname": "ip-10-42-0-184.eu-central-1.compute.internal",
+      "instance_id": "i-088a06283af313d78",
+      "instance_type": "c6a.xlarge",
+      "code_id": "20261214T223539Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797382787.4436994",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "c7i.2xlarge-0": {
+      "vm_id": "c7i.2xlarge-0",
+      "vm_type": "c7i.2xlarge",
+      "vcpus": "8",
+      "hostname": "ip-10-42-0-82.eu-central-1.compute.internal",
+      "instance_id": "i-06574eb5119d7d972",
+      "instance_type": "c7i.2xlarge",
+      "code_id": "20261214T223539Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797382786.677594",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "c7i.2xlarge-1": {
+      "vm_id": "c7i.2xlarge-1",
+      "vm_type": "c7i.2xlarge",
+      "vcpus": "8",
+      "hostname": "ip-10-42-0-9.eu-central-1.compute.internal",
+      "instance_id": "i-023bf0d720376fc59",
+      "instance_type": "c7i.2xlarge",
+      "code_id": "20261214T223539Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797382787.1349328",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "m6i.xlarge-0": {
+      "vm_id": "m6i.xlarge-0",
+      "vm_type": "m6i.xlarge",
+      "vcpus": "4",
+      "hostname": "ip-10-42-0-81.eu-central-1.compute.internal",
+      "instance_id": "i-0446541f236471d89",
+      "instance_type": "m6i.xlarge",
+      "code_id": "20261214T223539Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797382786.9355159",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "m6i.xlarge-1": {
+      "vm_id": "m6i.xlarge-1",
+      "vm_type": "m6i.xlarge",
+      "vcpus": "4",
+      "hostname": "ip-10-42-0-160.eu-central-1.compute.internal",
+      "instance_id": "i-0cc343d7c183eed7c",
+      "instance_type": "m6i.xlarge",
+      "code_id": "20261214T223539Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797382786.5667086",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    },
+    "m6i.xlarge-2": {
+      "vm_id": "m6i.xlarge-2",
+      "vm_type": "m6i.xlarge",
+      "vcpus": "4",
+      "hostname": "ip-10-42-0-24.eu-central-1.compute.internal",
+      "instance_id": "i-075e16ae5e457bbad",
+      "instance_type": "m6i.xlarge",
+      "code_id": "20261214T223539Z-6d4abac/eposs_runner-0.1.0-py3-none-any.whl",
+      "started_at": "1797382786.4043026",
+      "state": "idle",
+      "current": "",
+      "alive": true
+    }
+  },
+  "makespan_s": 195.70792961120605,
+  "cost_usd": 0.06927055555555554,
+  "met_deadline": true,
+  "checks": {
+    "ok": true,
+    "problems": {
+      "order": [],
+      "transfers": [],
+      "phases": []
+    },
+    "dispatch_latency_s": {
+      "max": 0.0011785030364990234,
+      "mean": 0.0007087588310241699
+    }
+  }
+}

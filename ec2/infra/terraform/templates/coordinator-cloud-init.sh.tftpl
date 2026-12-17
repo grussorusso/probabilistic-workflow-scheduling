@@ -1,0 +1,40 @@
+#!/bin/bash
+# First-boot provisioning of the EPOSS PoC coordinator (Amazon Linux 2023).
+set -euxo pipefail
+exec > >(tee -a /var/log/eposs-provision.log) 2>&1
+
+dnf -y install docker amazon-ecr-credential-helper python3 python3-pip git jq
+systemctl enable --now docker
+usermod -aG docker ec2-user
+systemctl enable --now chronyd
+
+# Redis: per-VM task queues and the event log of the coordinator.
+# Reachable only from inside the cluster security group.
+docker run -d --name redis --restart unless-stopped \
+  -p 6379:6379 -v /var/lib/redis:/data \
+  public.ecr.aws/docker/library/redis:7-alpine \
+  redis-server --appendonly yes
+
+mkdir -p /etc/eposs /var/lib/eposs
+cat > /etc/eposs/coordinator.env <<'EOF'
+EPOSS_ROLE=coordinator
+EPOSS_PROJECT=${project}
+EPOSS_BUCKET=${bucket}
+EPOSS_REDIS_URL=redis://localhost:6379/0
+EPOSS_STORAGE_URI=s3://${bucket}/
+EPOSS_IMAGE_PREFIX=${image_prefix}
+AWS_REGION=${region}
+AWS_DEFAULT_REGION=${region}
+EOF
+
+${runner_setup}
+# `eposs-coordinator ...` with the configuration loaded and the latest code.
+cat > /usr/local/bin/eposs-coordinator <<'EOF'
+#!/bin/bash
+set -a; . /etc/eposs/coordinator.env; set +a
+/usr/local/bin/eposs-update-code
+exec /opt/eposs/venv/bin/eposs-coordinator "$@"
+EOF
+chmod +x /usr/local/bin/eposs-coordinator
+
+touch /var/lib/eposs/provisioned

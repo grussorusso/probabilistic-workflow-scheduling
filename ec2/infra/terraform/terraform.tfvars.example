@@ -1,0 +1,21 @@
+# Copy to terraform.tfvars and adjust. All variables have defaults
+# (see variables.tf); only set what you want to change.
+
+# region   = "eu-central-1"
+# campaign = "dev"
+
+# Worker pool: instances per type (= M_j^type caps given to the scheduler).
+# worker_pool = {
+#   "c5.large"    = 3
+#   "c6a.xlarge"  = 3
+#   "m6i.xlarge"  = 3
+#   "c7i.2xlarge" = 2
+# }
+
+# Optional SSH access (otherwise use SSM Session Manager).
+# ssh_public_key_path = "~/.ssh/id_ed25519.pub"
+# ssh_allowed_cidrs   = ["203.0.113.7/32"]   # your public IP
+
+# Cost alarm (strongly recommended).
+# budget_alert_emails = ["you@example.org"]
+# budget_limit_usd    = 150

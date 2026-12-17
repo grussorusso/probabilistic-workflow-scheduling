@@ -1,0 +1,100 @@
+{
+ "format": "eposs-campaign/1",
+ "name": "cybershake",
+ "description": "Track A machinery on CyberShake (scale 0.25, Track A calibration) campaign, d=360 s: with the pilot, 25 EPOSS, 25 MOHEFT, 8 HEFT runs in interleaved blocks. Run i of every algorithm uses seed 30000+i.",
+ "plans": {
+  "EPOSS": "plans/CS-EPOSS-d360.json",
+  "MOHEFT": "plans/CS-MOHEFT-d360.json",
+  "HEFT": "plans/CS-HEFT-d360.json"
+ },
+ "run_options": {
+  "timeout": 1800,
+  "agent_timeout": 300,
+  "prepare_timeout": 900
+ },
+ "max_consecutive_failures": 3,
+ "blocks": [
+  {
+   "plan": "EPOSS",
+   "seeds": [
+    30003,
+    30004,
+    30005,
+    30006,
+    30007,
+    30008,
+    30009,
+    30010,
+    30011,
+    30012,
+    30013
+   ]
+  },
+  {
+   "plan": "MOHEFT",
+   "seeds": [
+    30003,
+    30004,
+    30005,
+    30006,
+    30007,
+    30008,
+    30009,
+    30010,
+    30011,
+    30012,
+    30013
+   ]
+  },
+  {
+   "plan": "HEFT",
+   "seeds": [
+    30000,
+    30001,
+    30002,
+    30003
+   ]
+  },
+  {
+   "plan": "EPOSS",
+   "seeds": [
+    30014,
+    30015,
+    30016,
+    30017,
+    30018,
+    30019,
+    30020,
+    30021,
+    30022,
+    30023,
+    30024
+   ]
+  },
+  {
+   "plan": "MOHEFT",
+   "seeds": [
+    30014,
+    30015,
+    30016,
+    30017,
+    30018,
+    30019,
+    30020,
+    30021,
+    30022,
+    30023,
+    30024
+   ]
+  },
+  {
+   "plan": "HEFT",
+   "seeds": [
+    30004,
+    30005,
+    30006,
+    30007
+   ]
+  }
+ ]
+}
